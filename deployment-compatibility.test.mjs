@@ -148,8 +148,9 @@ test("production HTML uses clean internal routes and deployable asset paths", ()
 test("production dependencies use supported security-patched releases", () => {
   const packageJson = JSON.parse(read("./package.json"));
 
-  assert.equal(packageJson.dependencies.next, "15.5.24");
-  assert.equal(packageJson.dependencies["eslint-config-next"], "15.5.24");
+  assert.equal(packageJson.dependencies.next, "15.5.31");
+  assert.equal(packageJson.dependencies["eslint-config-next"], "15.5.31");
+  assert.equal(sharp.versions.sharp, "0.35.6");
   assert.equal(packageJson.dependencies.axios, "1.20.0");
   assert.equal(packageJson.dependencies["next-sanity"], "9.12.3");
   assert.equal(packageJson.dependencies["@sanity/client"], "7.27.0");
