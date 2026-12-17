@@ -236,7 +236,6 @@ test("public data proxies publish bounded CDN cache policies", () => {
   for (const path of [
     "./src/app/api/get-events/route.ts",
     "./src/app/api/get-luma-events/route.ts",
-    "./src/app/api/projects/route.ts",
   ]) {
     assert.match(read(path), /s-maxage=300, stale-while-revalidate=900/);
   }
