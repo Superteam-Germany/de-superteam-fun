@@ -96,6 +96,7 @@ const POST_QUERY = defineQuery(/* groq */ `*[
   && slug.current == $slug
 ][0]{
   publishedAt,
+  _updatedAt,
   title,
   mainImage,
   blurb,
