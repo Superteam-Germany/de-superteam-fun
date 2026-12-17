@@ -1,0 +1,37 @@
+# Superteam Germany
+
+> Superteam Germany is a community for founders, developers, creators, operators and institutions building in the Solana ecosystem. We help people find collaborators, opportunities, events and practical support to build and grow.
+
+## Programs and events
+
+- [Events on Luma](https://luma.com/SuperteamGermany) for upcoming public dates, venues and registration.
+- [Grants on Superteam Earn](https://superteam.fun/earn/grants) for current funding opportunities and eligibility.
+- [BuildStation](https://de.superteam.fun/buildstation) for the 2026 hackathon guide and submission checklist.
+- [Solana Summit Germany](https://de.superteam.fun/solana-summit-germany) for the 2026 Berlin event.
+
+## Community impact
+
+| Measure | Total |
+| --- | --- |
+| Builders Impacted | 1,000+ |
+| Startups Accelerated | 100+ |
+| Funds Distributed | €470K+ |
+| GDP Raised | €5M+ |
+
+## Team
+
+- [Patricia Albrecht](https://x.com/pattiruss_), Lead
+- [Carlo Abdel-Nour](https://x.com/zCase_), Community & Events Lead
+- [Samantha Merlivat](https://x.com/sammrvt), Growth
+- [Thuy Emilia Dang](https://x.com/TED3166), Social Media Marketing
+- [Merdan Aslan](https://x.com/merdussss), Developer Relations
+
+## Official resources
+
+- [Website](https://de.superteam.fun/)
+- [Frequently asked questions](https://de.superteam.fun/#faq)
+- [Community documentation](https://superteamde.gitbook.io/superteamde)
+- [Blog](https://de.superteam.fun/blog)
+- [Research and insights](https://de.superteam.fun/insights)
+- [Telegram](https://t.me/superteamgermany)
+- [X](https://x.com/SuperteamDE)

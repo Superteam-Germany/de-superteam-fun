@@ -42,6 +42,23 @@ Build everything from the repo root:
 yarn build
 ```
 
+## Homepage
+
+The root URL serves `public/site/home.html`. Edit the head and styles in that
+file and the page content in `src/home/content.mjs`. Components live in
+`src/home/app.mjs`. Run `yarn build:home` after editing and commit the updated
+HTML and `public/llms.txt` alongside the source.
+
+`yarn dev` and `yarn build` run this step automatically on startup. It renders
+the initial HTML with React and builds the local browser scripts in the ignored
+`public/site/home-assets/` directory. When editing during a dev session, rerun
+`yarn build:home` and reload the page. The shader and social feed load separately.
+
+Check the page with JavaScript disabled. The team, program descriptions, final
+metrics, FAQ answers and public calendar link should all be available. The
+newsletter form stays disabled until its JSON submit handler is ready. Test
+signups with a mocked response to avoid sending mail.
+
 ## Web Analytics
 
 Next.js pages use one `@vercel/analytics/next` instance in `src/app/layout.tsx`.
