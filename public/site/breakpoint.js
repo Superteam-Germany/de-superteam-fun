@@ -1,8 +1,5 @@
 import { getBreakpointCountdown } from "./breakpoint-countdown.mjs";
-import { mountDiscountCodes } from "./announcement.js";
 import { animateRewardCount } from "./breakpoint-reward.mjs";
-
-mountDiscountCodes(document);
 
 const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 

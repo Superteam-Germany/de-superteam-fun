@@ -35,11 +35,7 @@
     <meta name="twitter:description" content="Launch, grow and connect with Germany’s Solana builder and founder community." />
     <meta name="twitter:image" content="https://de.superteam.fun/images/home-social-card-v1.jpg?v=3" />
     <meta name="twitter:image:alt" content="Superteam Germany logo above a Brandenburg Gate silhouette" />
-    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://de.superteam.fun/#organization","name":"Superteam Germany","url":"https://de.superteam.fun/","logo":{"@type":"ImageObject","url":"https://de.superteam.fun/st-flag-logo.png"},"sameAs":["https://x.com/SuperteamDE","https://t.me/superteamgermany","https://www.youtube.com/@SuperteamDE"]},{"@type":"WebSite","@id":"https://de.superteam.fun/#website","url":"https://de.superteam.fun/","name":"Superteam Germany","description":"Germany’s community for Solana builders, founders and startups.","publisher":{"@id":"https://de.superteam.fun/#organization"},"inLanguage":"en"}]}</script>
-    <script type="importmap">
-      {"imports":{"react":"https://esm.sh/react@18.3.1","react/jsx-runtime":"https://esm.sh/react@18.3.1/jsx-runtime","react-dom/client":"https://esm.sh/react-dom@18.3.1/client?external=react"}}
-    </script>
-    <link rel="stylesheet" href="https://esm.sh/react-tweet@3.3.1/X-ZXJlYWN0LHJlYWN0LWRvbQ/es2022/react-tweet.bundle.css" />
+    <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://de.superteam.fun/#organization","name":"Superteam Germany","url":"https://de.superteam.fun/","logo":{"@type":"ImageObject","url":"https://de.superteam.fun/st-flag-logo.png"},"sameAs":["https://x.com/SuperteamDE","https://t.me/superteamgermany","https://www.youtube.com/@SuperteamDE","https://luma.com/SuperteamGermany"]},{"@type":"WebSite","@id":"https://de.superteam.fun/#website","url":"https://de.superteam.fun/","name":"Superteam Germany","description":"Germany’s community for Solana builders, founders and startups.","publisher":{"@id":"https://de.superteam.fun/#organization"},"inLanguage":"en"}]}</script>
     <style>
       :root { color-scheme:dark; --ink:#f6efe3; --gold:#ffcf32; --red:#e5222d; --canvas:#050505; }
       * { box-sizing:border-box; }
@@ -91,6 +87,8 @@
       .impact-stat { min-width:0; padding:2px clamp(18px,3vw,42px); border-left:1px solid rgba(246,239,227,.13); }
       .impact-stat:first-child { padding-left:0; border-left:0; }
       .impact-value { margin:0; color:var(--ink); font-size:clamp(34px,3.5vw,50px); font-weight:500; line-height:.92; letter-spacing:-.05em; }
+      .impact-animation[data-count]::before { content:attr(data-count); }
+      .impact-animation[data-count] + .impact-total { position:absolute; clip-path:inset(50%); }
       .impact-label { margin:10px 0 0; color:var(--gold); font-size:13px; font-weight:700; line-height:1.35; letter-spacing:.012em; }
       .impact-copy { max-width:230px; margin:7px 0 0; color:rgba(246,239,227,.43); font-size:11px; line-height:1.45; }
 
@@ -100,6 +98,11 @@
       .what-we-do-intro { max-width:600px; margin:14px 0 40px; color:rgba(246,239,227,.64); font-size:15px; line-height:1.6; }
       .pillars { display:flex; width:100%; height:400px; gap:12px; }
       .pillar { position:relative; min-width:68px; flex-basis:68px; flex-shrink:0; flex-grow:0; overflow:hidden; padding:0; border:1px solid rgba(255,255,255,.28); border-radius:13px; background:#f7f7f5; color:#090909; cursor:pointer; text-align:left; transform:translateZ(0); transition:flex-grow .54s cubic-bezier(.22,.78,.2,1),background-color .2s ease,border-color .2s ease; }
+      .vertical::before { content:attr(data-label); }
+      .static-pillars { display:grid; height:auto; grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr)); }
+      .static-pillars .pillar.active { display:flex; align-items:end; min-height:300px; }
+      .static-pillars .expanded-content { position:relative; width:100%; padding:24px; }
+      .static-pillars .expanded-content h3 { font-size:28px; }
       .pillar:hover { background:#eaeae7; }
       .pillar.active { flex-grow:1; cursor:default; border-color:rgba(255,255,255,.3); background:#111; }
       .pillar-bg { position:absolute; inset:0; background-position:center; background-size:cover; opacity:0; transform:scale(1.045); transition:opacity .28s ease .12s,transform .62s cubic-bezier(.22,.78,.2,1); }
@@ -231,14 +234,15 @@
       .faq-list { border-top:1px solid rgba(246,239,227,.14); }
       .faq-item { border-bottom:1px solid rgba(246,239,227,.14); }
       .faq-question { display:flex; width:100%; min-height:82px; align-items:center; justify-content:space-between; gap:24px; padding:23px 0; border:0; background:transparent; color:rgba(246,239,227,.72); cursor:pointer; font:650 19px/1.35 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; letter-spacing:-.012em; text-align:left; transition:color .2s ease; }
-      .faq-question:hover,.faq-item.open .faq-question { color:var(--ink); }
+      .faq-question::-webkit-details-marker { display:none; }
+      .faq-question:hover,.faq-item[open] .faq-question { color:var(--ink); }
       .faq-icon { position:relative; display:grid; width:36px; height:36px; flex:0 0 auto; place-items:center; border:1px solid rgba(246,239,227,.22); border-radius:10px; background:rgba(246,239,227,.07); transition:background-color .22s ease,border-color .22s ease,transform .22s ease; }
       .faq-icon:before,.faq-icon:after { position:absolute; width:12px; height:1.5px; border-radius:999px; background:currentColor; content:""; transition:transform .22s cubic-bezier(.2,.75,.2,1); }
       .faq-icon:after { transform:rotate(90deg); }
-      .faq-item.open .faq-icon { border-color:rgba(255,207,50,.55); background:rgba(255,207,50,.14); color:var(--gold); }
-      .faq-item.open .faq-icon:after { transform:rotate(0deg) scaleX(0); }
+      .faq-item[open] .faq-icon { border-color:rgba(255,207,50,.55); background:rgba(255,207,50,.14); color:var(--gold); }
+      .faq-item[open] .faq-icon:after { transform:rotate(0deg) scaleX(0); }
       .faq-panel { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .25s cubic-bezier(.2,.75,.2,1),opacity .18s ease; }
-      .faq-item.open .faq-panel { grid-template-rows:1fr; opacity:1; }
+      .faq-item[open] .faq-panel { grid-template-rows:1fr; opacity:1; }
       .faq-answer-clip { overflow:hidden; }
       .faq-answer { max-width:690px; padding:0 60px 26px 0; color:rgba(246,239,227,.66); font-size:15px; line-height:1.72; }
       .faq-answer p { margin:0; }
@@ -283,6 +287,12 @@
       .site-footer-arrow { color:rgba(246,239,227,.36); font-size:11px; }
       .site-footer-legal { display:flex; align-items:center; justify-content:space-between; gap:24px; margin-top:32px; padding-top:18px; border-top:1px solid rgba(246,239,227,.12); }
       .site-footer-legal p { margin:0; color:rgba(246,239,227,.62); font-size:13px; }
+      @keyframes hero-arrive { from { opacity:0; translate:0 20px; } }
+      @media (prefers-reduced-motion:no-preference) {
+        .hero h1,.hero .builder-pill,.hero .collage { animation:hero-arrive .6s cubic-bezier(.22,1,.36,1) backwards; }
+        .hero .builder-pill { animation-delay:.18s; }
+        .hero .collage { animation-delay:.36s; }
+      }
       .reveal-item { opacity:0; transform:translate3d(0,20px,0); transition:opacity var(--reveal-duration,600ms) cubic-bezier(.22,1,.36,1),transform var(--reveal-duration,600ms) cubic-bezier(.22,1,.36,1); transition-delay:var(--reveal-delay,0ms); }
       .reveal-item.is-visible { opacity:1; transform:none; }
       @keyframes love-up { from { transform:translate3d(0,0,0); } to { transform:translate3d(0,-50%,0); } }
@@ -470,647 +480,21 @@
       }
     </style>
     <link rel="stylesheet" href="/site/community-nav.css" />
+    <style>
+      /* The same section links form the desktop row and the mobile dropdown. */
+      .hero-nav .mobile-navigation { display:contents; }
+      @media(max-width:1040px){
+        .hero-nav .mobile-navigation { display:grid; }
+        .hero-nav .mobile-navigation .desktop-nav-link { display:flex; }
+        .hero-nav .mobile-navigation [data-index]::after { content:attr(data-index); }
+        .hero-nav .mobile-navigation .community-link::after { content:none; }
+      }
+    </style>
   </head>
   <body>
-    <div id="root"></div>
-    <script type="module">
-      import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
-      import { createRoot } from "react-dom/client";
-      import { GrainGradient } from "https://esm.sh/@paper-design/shaders-react@0.0.80?external=react";
-      import { EmbeddedTweet, TweetNotFound, TweetSkeleton } from "https://esm.sh/react-tweet@3.3.1/X-ZXJlYWN0LHJlYWN0LWRvbQ/es2022/react-tweet.bundle.mjs";
-      const e = React.createElement;
-      const pillars = [
-        { title:"Builder & Founder Support", description:"Product and technical guidance that helps teams ship, with hands-on support throughout hackathons, bounties and ecosystem programs.", image:"https://de.superteam.fun/images/hero/17.jpg" },
-        { title:"Capital & Fundraising", description:"Connecting promising projects with capital while helping founders strengthen their positioning and prepare for investor conversations.", image:"https://de.superteam.fun/images/what-we-do/10.jpeg" },
-        { title:"Growth & Distribution", description:"Practical go-to-market support plus access to community and ecosystem channels across Germany and the wider Superteam network.", image:"https://de.superteam.fun/images/what-we-do/7.jpeg" },
-        { title:"Talent & Hiring", description:"Bringing developers, designers and operators together with teams, supporting both early team formation and long-term growth.", image:"/images/new-site/_T6_0970.jpg" },
-        { title:"Ecosystem & Community", description:"Events, education and ecosystem coordination that create a welcoming home for builders and showcase their work globally.", image:"/images/new-site/_T6_2752.jpg" },
-        { title:"Institutional Engagement", description:"Connecting builders with established organizations and supporting conversations that can lead to meaningful real-world adoption.", image:"/images/new-site/frankfurt.jpg" }
-      ];
-      const metrics = [
-        {value:1000,suffix:"+",title:"Builders Impacted",copy:"Through workshops, hackathons and community events across Germany."},
-        {value:100,suffix:"+",title:"Startups Accelerated",copy:"Projects supported from their first build through launch and growth."},
-        {value:470,prefix:"€",suffix:"K+",title:"Funds Distributed",copy:"Grants and bounties distributed to builders and teams."},
-        {value:5,prefix:"€",suffix:"M+",title:"GDP Raised",copy:"Capital raised, originated and invoiced by community members."}
-      ];
-      const team = [
-        {name:"Patricia Albrecht",role:"Lead",image:"/images/new-site/patti-example.jpg",xUrl:"https://x.com/pattiruss_",linkedinUrl:"https://www.linkedin.com/in/pattiruss/",position:"center"},
-        {name:"Carlo Abdel-Nour",role:"Community & Events Lead",image:"https://de.superteam.fun/images/summit-germany/carlo-abdel-nour.jpeg",xUrl:"https://x.com/zCase_",linkedinUrl:"https://www.linkedin.com/in/carlo-abdel-nour/",position:"center 30%"},
-        {name:"Samantha Merlivat",role:"Growth",image:"https://de.superteam.fun/images/summit-germany/sam-new.jpg",xUrl:"https://x.com/sammrvt",linkedinUrl:"https://www.linkedin.com/in/samantha-merlivat/",position:"center 26%"},
-        {name:"Thuy Emilia Dang",role:"Social Media Marketing",image:"/images/new-site/emilia.jpeg",xUrl:"https://x.com/TED3166",linkedinUrl:"https://www.linkedin.com/in/thuy-emilia-dang/",position:"center"},
-        {name:"Merdan Aslan",role:"Developer Relations",image:"https://de.superteam.fun/images/summit-germany/merdan-aslan-speaker.jpg",xUrl:"https://x.com/merdussss",linkedinUrl:"https://www.linkedin.com/in/merdan-aslan-1aba4740b/",position:"center 24%"}
-      ];
-      const partners = [
-        {name:"Solana Foundation",image:"/images/new-site/partners/solana-foundation.png",url:"https://solana.org/"},
-        {name:"Visa",image:"/images/new-site/partners/visa-brandmark-blue-1960x622.png",url:"https://www.visa.com/"},
-        {name:"OKX",image:"/images/summit-germany/partners/OKX_id7gsDJl-c_0.png",url:"https://www.okx.com/"},
-        {name:"Staking Facilities",image:"/images/summit-germany/partners/stacking-facilities.png",url:"https://stakingfacilities.com/"},
-        {name:"Jupiter",image:"/images/summit-germany/partners/jupiter-white.svg",url:"https://jup.ag/"},
-        {name:"VIA",image:"/images/summit-germany/partners/VIA-Logo-White.png",url:"https://www.solvewithvia.com/"},
-        {name:"Arcium",image:"/images/summit-germany/partners/arcium-logo.svg",url:"https://arcium.com/"},
-        {name:"Tangem",image:"/images/summit-germany/partners/tangem.png",url:"https://tangem.com/en"},
-        {name:"CUDIS",image:"/images/summit-germany/partners/CUDIS_Wordmark_White.svg",url:"https://www.cudis.xyz/"},
-        {name:"Buddies for Paws",image:"/images/summit-germany/partners/BFP-master-orange.svg",url:"https://www.buddiesforpaws.org/"},
-        {name:"Solana Spaces",image:"/images/new-site/partners/solana-spaces.png",url:"https://solanaspaces.com/"},
-        {name:"Seeker",image:"/images/summit-germany/partners/seeker.png",url:"https://solanamobile.com/seeker"},
-        {name:"Superteam Talent",image:"/images/summit-germany/partners/superteam-talent.png",url:"https://talent.superteam.fun/"},
-        {name:"Pudgy Penguins",image:"/images/summit-germany/partners/pudgy-penguins.png",url:"https://www.pudgypenguins.com/"}
-      ];
-      const summitPhotos = [
-        {src:"/images/new-site/summit/web/_T6_0653.jpg",alt:"Speaker presenting Berlin's startup ecosystem at Solana Summit Germany"},
-        {src:"/images/new-site/summit/web/_T6_0706.jpg",alt:"Aditya Shetty and Mert Mumtaz in conversation on the Summit stage"},
-        {src:"/images/new-site/summit/web/_T6_0819.jpg",alt:"Attendee playing golf beside the Spree during Solana Summit Germany"},
-        {src:"/images/new-site/summit/web/_T6_1316.jpg",alt:"Lamborghini beside the Spree and Oberbaum Bridge at Solana Summit Germany"},
-        {src:"/images/new-site/summit/web/_T6_0970.jpg",alt:"Community members gathering at the Superteam Talent booth"},
-        {src:"/images/new-site/summit/web/_T6_1126.jpg",alt:"Audience watching a Solana Summit Germany presentation"},
-        {src:"/images/new-site/summit/web/_T6_1598.jpg",alt:"Trading Cup winner receiving the first-place award"},
-        {src:"/images/new-site/summit/web/OTL_0009.jpg",alt:"Outdoor interview beside the Spree at Solana Summit Germany"},
-        {src:"/images/new-site/summit/web/OTL_0022.jpg",alt:"Attendees gathering outside the riverside Summit venue"},
-        {src:"/images/new-site/summit/web/OTL_0044.jpg",alt:"Solana Summit Germany attendees on the riverside terrace"},
-        {src:"/images/new-site/summit/web/_T6_0439.jpg",alt:"Superteam hosts welcoming guests beside the Summit Lamborghini"},
-        {src:"/images/new-site/summit/web/OTL_0048.jpg",alt:"Attendees exploring the event merchandise area"},
-        {src:"/images/new-site/summit/web/OTL_0137.jpg",alt:"Competitors at the live Trading Cup final"},
-        {src:"/images/new-site/summit/web/OTL_0174.jpg",alt:"Trading Cup presenter speaking after the competition"},
-        {src:"/images/new-site/summit/web/OTL_0207.jpg",alt:"Solana Summit Germany community group on stage"},
-        {src:"/images/new-site/summit/web/_T6_0391.jpg",alt:"Solana Summit Germany welcome and merchandise desk"},
-        {src:"/images/new-site/summit/web/_T6_0478.jpg",alt:"Superteam Germany builders posing with the Summit Lamborghini"},
-        {src:"/images/new-site/summit/web/_T6_0402.jpg",alt:"Crowd arriving at the Solana Summit Germany venue"}
-      ];
-      const lovePosts = [
-        "https://x.com/merdussss/status/2067189440359883087",
-        "https://x.com/merdussss/status/2066459946762244535",
-        "https://x.com/pattiruss_/status/2066547905998033362",
-        "https://x.com/sammrvt/status/2067221240008380868",
-        "https://x.com/TED3166/status/2095888663926243652",
-        "https://x.com/zCase_/status/2067157158752371076",
-        "https://x.com/MrTimister/status/2066089389340401851",
-        "https://x.com/MrTimister/status/2067238302067933553",
-        "https://x.com/lostsol/status/2070826688217321829",
-        "https://x.com/TheWeb3Jessica_/status/2070978343281815886",
-        "https://x.com/mangusxbt/status/2093636830516166888",
-        "https://x.com/__Official__1/status/2067839732348866576",
-        "https://x.com/SuperteamDE/status/2068656185301971101",
-        "https://x.com/SuperteamDE/status/2075475164863803829",
-        "https://x.com/SuperteamDE/status/2069676951078629416",
-        "https://x.com/SuperteamDE/status/2083810037798183134",
-        "https://x.com/SuperteamDE/status/2077649467969528191",
-        "https://x.com/SuperteamDE/status/2065886789735186927"
-      ];
-      const LOVE_BATCH_SIZE=6;
-      const LOVE_COLUMN_SIZE=2;
-      const LOVE_BATCH_COUNT=Math.ceil(lovePosts.length/LOVE_BATCH_SIZE);
-      const LOVE_BATCH_ORDER=[0,12,2,6,8,13,1,14,3,7,9,15,4,16,5,10,11,17];
-      const getLoveBatch=batchIndex=>{
-        const start=(batchIndex%LOVE_BATCH_COUNT)*LOVE_BATCH_SIZE;
-        return LOVE_BATCH_ORDER.slice(start,start+LOVE_BATCH_SIZE).map(index=>lovePosts[index]);
-      };
-      const faqItems = [
-        {
-          question:"What is Superteam Germany?",
-          paragraphs:["Superteam Germany is a community for founders, developers, creators, operators and institutions building in the Solana ecosystem. We help people find collaborators, opportunities, events and practical support to build and grow."]
-        },
-        {
-          question:"What opportunities are available?",
-          paragraphs:["The community connects people with events, hackathons, bounties, grants, jobs, mentorship and introductions across the wider Solana ecosystem. Opportunities vary throughout the year and are shared through our community channels."]
-        },
-        {
-          question:"Do I need to be a developer to get involved?",
-          paragraphs:["No. Developers are an important part of the community, but strong ecosystems also need founders, designers, marketers, creators, community leaders, investors, researchers and operators. What matters is that you want to contribute and create useful work."]
-        },
-        {
-          question:"How do I become a member?",
-          paragraphs:["Official membership is invite-only and recognizes people who consistently contribute to the ecosystem. German citizenship, residency or a German entity is not required. Strong candidates typically demonstrate:"],
-          bullets:["Proof of work in the Solana ecosystem","Meaningful contributions to the Germany community","Recommendations from at least two existing members"],
-          closing:"You do not need to be an official member to attend events, participate in the community, contribute or explore opportunities."
-        },
-        {
-          question:"How can projects partner with us?",
-          paragraphs:["Projects can work with Superteam Germany through sponsored or co-hosted events, bounty programs, ecosystem initiatives, community activations and opportunities for local talent. Reach out through our official channels and tell us what you want to achieve."]
-        },
-        {
-          question:"Is Superteam Germany only for Germans?",
-          paragraphs:["No. German citizenship, residency or a German entity is not required. Our focus is the Solana ecosystem in Germany, and we welcome people from anywhere who want to contribute meaningfully to that community."]
-        }
-      ];
-      // Wall of Love motion storyboard:
-      //      0 ms  Local skeleton cards render while post data loads.
-      //    600 ms  After data settles, desktop starts three streams and mobile starts one.
-      const LOVE_TIMING = { startAfterLoadMs:600 };
-      // Section reveal storyboard:
-      //      0 ms  The hero headline begins rising into view.
-      //    180 ms  The builder count follows.
-      //    360 ms  The image collage completes the hero sequence.
-      //    600 ms  Each item settles at full opacity; it never replays.
-      const REVEAL_TIMING = { durationMs:600, staggerMs:70, heroPillDelayMs:180, heroCollageDelayMs:360 };
-      const postId = url => url.split("/status/")[1];
-      const TweetAvatar = ({src,...props}) => {
-        const highResSrc=src.replace(/_normal(?=\.[a-z]+(?:\?|$))/i,"_200x200");
-        return e("img",{...props,src:highResSrc,srcSet:`${src} 1x, ${highResSrc} 2x`,loading:"lazy",decoding:"async"});
-      };
-      const tweetComponents={AvatarImg:TweetAvatar};
-
-      function HeroNav(){
-        const [menuOpen,setMenuOpen]=useState(false);
-        useEffect(()=>{
-          const closeOnEscape=event=>{ if(event.key==="Escape"&&document.querySelector(".mobile-menu-toggle")?.getAttribute("aria-expanded")==="true"){ setMenuOpen(false); document.querySelector(".mobile-menu-toggle")?.focus(); } };
-          const closeOnDesktop=()=>{ if(window.innerWidth>1040) setMenuOpen(false); };
-          window.addEventListener("keydown",closeOnEscape);
-          window.addEventListener("resize",closeOnDesktop);
-          return()=>{
-            window.removeEventListener("keydown",closeOnEscape);
-            window.removeEventListener("resize",closeOnDesktop);
-          };
-        },[]);
-        const closeMenu=()=>setMenuOpen(false);
-        return e("nav",{className:"hero-nav campaign-nav","aria-label":"Primary"},
-          e("a",{className:"brand",href:"#","aria-label":"Superteam Germany home"},e("img",{src:"https://de.superteam.fun/images/stLogoWithIcon.svg",alt:""})),
-          e("div",{className:"navlinks"},
-            e("a",{className:"desktop-nav-link",href:"#what-we-do"},"What We Do"),
-            e("a",{className:"desktop-nav-link",href:"#events"},"Events"),
-            e("a",{className:"desktop-nav-link",href:"#team"},"Team"),
-            e("a",{className:"desktop-nav-link",href:"#faq"},"FAQ"),
-            e("a",{className:"desktop-nav-link community-link",href:"https://t.me/superteamgermany",target:"_blank",rel:"noreferrer"},"Join Us ↗"),
-            e("a",{className:"primary-cta",href:"/buildstation"},"Global Hackathon",e("span",{"aria-hidden":"true"},"→")),
-            e("button",{className:"mobile-menu-toggle",type:"button","aria-expanded":menuOpen,"aria-controls":"mobile-navigation","aria-label":menuOpen?"Close navigation":"Open navigation",onClick:()=>setMenuOpen(open=>!open)},e("span",{className:"mobile-menu-icon","aria-hidden":"true"}))
-          ),
-          e("div",{className:`mobile-navigation${menuOpen?" is-open":""}`,id:"mobile-navigation","aria-hidden":!menuOpen,inert:!menuOpen?"":undefined},
-            e("a",{href:"#what-we-do",onClick:closeMenu},"What We Do",e("span",{"aria-hidden":"true"},"01")),
-            e("a",{href:"#events",onClick:closeMenu},"Events",e("span",{"aria-hidden":"true"},"02")),
-            e("a",{href:"#team",onClick:closeMenu},"Team",e("span",{"aria-hidden":"true"},"03")),
-            e("a",{href:"#faq",onClick:closeMenu},"FAQ",e("span",{"aria-hidden":"true"},"04")),
-            e("a",{href:"/buildstation",onClick:closeMenu},"Global Hackathon",e("span",{"aria-hidden":"true"},"05")),
-            e("a",{className:"mobile-join",href:"https://t.me/superteamgermany",target:"_blank",rel:"noreferrer",onClick:closeMenu},"Join Us",e("span",{"aria-hidden":"true"},"↗"))
-          )
-        );
-      }
-
-      function Shader(){return e(GrainGradient,{colorBack:"hsl(0, 0%, 0%)",colors:["hsl(357, 84%, 49%)","hsl(0, 88%, 40%)","hsl(43, 100%, 53%)","hsl(48, 100%, 73%)"],softness:.76,intensity:.45,noise:0,shape:"corners",offsetX:0,offsetY:0,scale:1,rotation:0,speed:window.matchMedia("(prefers-reduced-motion: reduce)").matches?0:.68,style:{width:"100%",height:"100%"}});}
-      function useSectionReveals(){
-        useLayoutEffect(()=>{
-          const selectors=[
-            ".hero h1",".builder-pill",".collage",".impact-stat",".section-label",".what-we-do-intro",".pillars",
-            ".events-copy",".luma-shell",".summit-header",".summit-gallery",".team-header",".team-card",".partners-header",".partners-marquee",
-            ".love-header",".love-columns",".love-mobile",".faq-aside",".faq-list",
-            ".newsletter-inner",".site-footer-main"
-          ];
-          const items=[...document.querySelectorAll(selectors.join(","))];
-          const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          items.forEach((item,index)=>{
-            item.classList.add("reveal-item");
-            item.style.setProperty("--reveal-duration",`${REVEAL_TIMING.durationMs}ms`);
-            let delay=(index%4)*REVEAL_TIMING.staggerMs;
-            if(item.matches(".hero h1"))delay=0;
-            else if(item.matches(".builder-pill"))delay=REVEAL_TIMING.heroPillDelayMs;
-            else if(item.matches(".collage"))delay=REVEAL_TIMING.heroCollageDelayMs;
-            item.style.setProperty("--reveal-delay",`${delay}ms`);
-          });
-          if(reduced){items.forEach(item=>item.classList.add("is-visible"));return;}
-          const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{
-            if(!entry.isIntersecting)return;
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }),{threshold:.12,rootMargin:"0px 0px -8%"});
-          items.forEach(item=>observer.observe(item));
-          return()=>observer.disconnect();
-        },[]);
-      }
-      const heroImg = (cls,src,srcSet,sizes,alt,fetchPriority="auto") => e("figure",{className:`tile ${cls}`},e("img",{
-        src,
-        srcSet,
-        sizes,
-        alt,
-        width:3,
-        height:2,
-        loading:"eager",
-        decoding:"async",
-        fetchPriority
-      }));
-      function CountUp({value,prefix="",suffix=""}){
-        const ref=useRef(null);
-        const [current,setCurrent]=useState(0);
-        useEffect(()=>{
-          const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if(reduced){setCurrent(value);return;}
-          let frame;
-          const observer=new IntersectionObserver(entries=>{
-            if(!entries[0].isIntersecting)return;
-            observer.disconnect();
-            const started=performance.now();
-            const tick=now=>{
-              const progress=Math.min((now-started)/1200,1);
-              setCurrent(Math.round(value*(1-Math.pow(1-progress,3))));
-              if(progress<1)frame=requestAnimationFrame(tick);
-            };
-            frame=requestAnimationFrame(tick);
-          },{threshold:.35});
-          if(ref.current)observer.observe(ref.current);
-          return()=>{observer.disconnect();if(frame)cancelAnimationFrame(frame);};
-        },[value]);
-        const formatted=current.toLocaleString("en-US");
-        return e("span",{ref},e("span",{"aria-hidden":"true"},prefix,formatted,suffix),e("span",{className:"site-footer-sr"},prefix,value.toLocaleString("en-US"),suffix));
-      }
-      function ImpactStrip(){return e("section",{className:"impact-strip","aria-label":"Superteam Germany impact"},e("div",{className:"impact-inner"},...metrics.map(metric=>e("article",{className:"impact-stat",key:metric.title},e("p",{className:"impact-value"},e(CountUp,metric)),e("p",{className:"impact-label"},metric.title),e("p",{className:"impact-copy"},metric.copy)))));}
-      function WhatWeDo(){const [active,setActive]=useState(0);return e("section",{className:"what-we-do",id:"what-we-do"},e("div",{className:"section-inner"},e("h2",{className:"section-label"},"What We Do"),e("p",{className:"what-we-do-intro"},"Hands-on support to help builders and founders launch, grow and succeed across the Solana ecosystem."),e("div",{className:"pillars",role:"tablist","aria-label":"What Superteam Germany does"},...pillars.map((pillar,index)=>e("button",{key:pillar.title,className:`pillar${active===index?" active":""}`,type:"button",role:"tab","aria-selected":active===index,"aria-expanded":active===index,onMouseEnter:()=>setActive(index),onFocus:()=>setActive(index),onClick:()=>setActive(index)},e("div",{className:"pillar-bg",style:{backgroundImage:`url(${pillar.image})`}}),e("div",{className:"collapsed-label","aria-hidden":active===index},e("span",{className:"number"},String(index+1).padStart(2,"0")),e("span",{className:"vertical"},pillar.title)),e("div",{className:"expanded-content"},e("h3",null,pillar.title),e("p",null,pillar.description)))))));}
-
-      function Events(){return e("section",{className:"events-section",id:"events"},e("div",{className:"events-inner"},e("div",{className:"events-layout"},e("div",{className:"events-copy"},e("h2",null,"Join us for our upcoming events."),e("p",{className:"events-intro"},"Join builders, founders and operators at Superteam Germany gatherings across the country."),e("a",{className:"luma-link",href:"https://luma.com/user/superteamde",target:"_blank",rel:"noreferrer"},"View all on Luma ↗")),e("div",null,e("div",{className:"luma-shell"},e("iframe",{src:"https://luma.com/embed/calendar/cal-rMdmYCRWtrzLUwa/events",width:"600",height:"450",frameBorder:"0",allowFullScreen:true,"aria-hidden":"false",tabIndex:"0",title:"Upcoming Superteam Germany events",loading:"lazy"}))))));}
-
-      function XMark(){return e("svg",{viewBox:"0 0 24 24","aria-hidden":"true"},e("path",{d:"M13.71 10.62 20.41 3h-1.59l-5.82 6.62L8.35 3H3l7.03 10.01L3 21h1.59l6.15-6.99L15.65 21H21l-7.29-10.38Zm-2.18 2.47-.71-.99-5.67-7.93h2.44l4.57 6.39.71.99 5.95 8.32h-2.44l-4.85-6.78Z"}));}
-      function LinkedInMark(){return e("svg",{viewBox:"0 0 24 24","aria-hidden":"true"},e("path",{d:"M5.34 3.5A2.34 2.34 0 1 1 5.34 8a2.34 2.34 0 0 1 0-4.5ZM3.32 9.66h4.04V21H3.32V9.66Zm6.58 0h3.87v1.55h.05c.54-1.02 1.86-2.09 3.83-2.09 4.1 0 4.86 2.7 4.86 6.21V21h-4.04v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.31-1.93 2.65V21H9.9V9.66Z"}));}
-
-      function SummitPhotoRow({photos,reverse=false}){
-        const sequence=reverse?[...photos].reverse():photos;
-        const renderCycle=(duplicate)=>e("div",{className:"summit-photo-cycle","aria-hidden":duplicate?"true":undefined,key:duplicate?"duplicate":"primary"},...sequence.map((photo,index)=>e("figure",{className:"summit-photo",key:`${duplicate?"duplicate":"primary"}-${photo.src}`},e("img",{src:photo.src,alt:duplicate?"":photo.alt,loading:index<3&&!duplicate?"eager":"lazy",decoding:"async"}))));
-        return e("div",{className:"summit-photo-marquee"},e("div",{className:"summit-photo-track"},renderCycle(false),renderCycle(true)));
-      }
-
-      function SummitRecap(){
-        return e("section",{className:"summit-section",id:"summit"},
-          e("div",{className:"summit-inner"},
-            e("div",{className:"summit-header"},
-              e("div",null,
-                e("h2",{className:"summit-heading"},"Solana Summit Germany"),
-                e("p",{className:"summit-intro"},"Germany’s flagship Solana gathering—bringing builders, founders and institutions together in Berlin.")),
-              e("a",{className:"summit-link",href:"https://de.superteam.fun/solana-summit-germany",target:"_blank",rel:"noreferrer"},"Explore the Summit ↗"))),
-          e("div",{className:"summit-gallery",role:"region","aria-label":"Solana Summit Germany photo highlights"},
-            e(SummitPhotoRow,{photos:summitPhotos})),
-          e("a",{className:"summit-lambo",href:"https://de.superteam.fun/solana-summit-germany",target:"_blank",rel:"noreferrer","aria-label":"Explore Solana Summit Germany"},
-            e("img",{src:"/images/new-site/summit-gold-aventador-pixel.png",alt:"",loading:"lazy",decoding:"async"}))
-        );
-      }
-
-      function Team(){
-        return e("section",{className:"team-section",id:"team"},
-          e("div",{className:"team-inner"},
-            e("div",{className:"team-header"},
-              e("div",null,
-                e("h2",{className:"team-heading"},"Team"),
-                e("p",{className:"team-intro"},"The team growing Solana across Germany.")
-              )
-            ),
-            e("div",{className:"team-track"},
-              ...team.map(member=>e("article",{className:"team-card",key:member.name},
-                e("div",{className:"team-portrait"},
-                  e("img",{src:member.image,alt:`Portrait of ${member.name}`,style:{objectPosition:member.position}}),
-                  e("div",{className:"team-card-copy"},
-                    e("h3",null,member.name),
-                    e("p",{className:"team-role"},member.role),
-                    e("div",{className:"team-social-links"},
-                      member.xUrl ? e("a",{className:"team-social-link",href:member.xUrl,target:"_blank",rel:"noreferrer","aria-label":`${member.name} on X`},e(XMark)) : e("span",{className:"team-social-link is-placeholder","aria-label":`${member.name} X profile to be added`,title:"X profile to be added"},e(XMark)),
-                      member.linkedinUrl ? e("a",{className:"team-social-link",href:member.linkedinUrl,target:"_blank",rel:"noreferrer","aria-label":`${member.name} on LinkedIn`},e(LinkedInMark)) : null
-                    )
-                  )
-                )
-              ))
-            )
-          )
-        );
-      }
-
-      function Partners(){
-        const renderPartner=(partner,isDuplicate)=>e("a",{
-          className:"partner-link",
-          key:`${isDuplicate?"duplicate":"primary"}-${partner.name}`,
-          href:partner.url,
-          target:"_blank",
-          rel:"noreferrer",
-          title:partner.name,
-          "aria-label":`Visit ${partner.name}`,
-          "data-partner":partner.name,
-          tabIndex:isDuplicate?-1:undefined
-        },partner.lockup
-          ? e("span",{className:"partner-lockup"},
-              e("img",{className:"partner-logo",src:partner.image,alt:""}),
-              e("span",null,partner.name)
-            )
-          : e("img",{className:"partner-logo",src:partner.image,alt:isDuplicate?"":partner.name}));
-        return e("section",{className:"partners-section",id:"partners"},
-          e("div",{className:"partners-inner"},
-            e("div",{className:"partners-header"},
-              e("h2",{className:"partners-heading",id:"partners-heading"},"Ecosystem Partners"),
-              e("p",{className:"partners-intro"},"Our top-tier collaborators.")
-            )
-          ),
-          e("div",{className:"partners-marquee",role:"region","aria-labelledby":"partners-heading"},
-            e("div",{className:"partners-track"},
-              e("div",{className:"partners-cycle"},...partners.map(partner=>renderPartner(partner,false))),
-              e("div",{className:"partners-cycle","aria-hidden":"true"},...partners.map(partner=>renderPartner(partner,true)))
-            )
-          )
-        );
-      }
-
-      function TweetCard({url,tweet,error}){
-        if(error) return e("a",{href:url,target:"_blank",rel:"noreferrer","aria-label":"Open unavailable post on X"},e(TweetNotFound));
-        if(!tweet) return e(TweetSkeleton);
-        return e(EmbeddedTweet,{tweet,components:tweetComponents});
-      }
-      function WallOfLove(){
-        const sectionRef=useRef(null);
-        const [ready,setReady]=useState(false);
-        const [tweets,setTweets]=useState({});
-        const [errors,setErrors]=useState({});
-        const [shouldLoad,setShouldLoad]=useState(false);
-        const [isMobile,setIsMobile]=useState(()=>window.matchMedia("(max-width:620px)").matches);
-        const [mobileLoveBatch,setMobileLoveBatch]=useState(0);
-        const [desktopLoveBatches,setDesktopLoveBatches]=useState([0,0,0]);
-        const mobileLovePosts=getLoveBatch(mobileLoveBatch);
-        const loveColumns=desktopLoveBatches.map((batchIndex,columnIndex)=>{
-          const batch=getLoveBatch(batchIndex);
-          const start=columnIndex*LOVE_COLUMN_SIZE;
-          return batch.slice(start,start+LOVE_COLUMN_SIZE);
-        });
-        const activeLovePosts=isMobile?mobileLovePosts:loveColumns.flat();
-        const nextLovePosts=isMobile
-          ? getLoveBatch(mobileLoveBatch+1)
-          : desktopLoveBatches.flatMap((batchIndex,columnIndex)=>{
-              const batch=getLoveBatch(batchIndex+1);
-              const start=columnIndex*LOVE_COLUMN_SIZE;
-              return batch.slice(start,start+LOVE_COLUMN_SIZE);
-            });
-        const postsToLoad=[...new Set(activeLovePosts)];
-        const postsToPrefetch=[...new Set(nextLovePosts)];
-        const desktopLoveBatchKey=desktopLoveBatches.join(",");
-        const advanceLoveColumn=columnIndex=>setDesktopLoveBatches(current=>
-          current.map((batchIndex,index)=>index===columnIndex?(batchIndex+1)%LOVE_BATCH_COUNT:batchIndex)
-        );
-        useEffect(()=>{
-          const query=window.matchMedia("(max-width:620px)");
-          const update=event=>setIsMobile(event.matches);
-          query.addEventListener("change",update);
-          return()=>query.removeEventListener("change",update);
-        },[]);
-        useEffect(()=>{
-          if(!("IntersectionObserver" in window)){ setShouldLoad(true); return; }
-          const observer=new IntersectionObserver(([entry])=>{
-            if(!entry.isIntersecting)return;
-            setShouldLoad(true);
-            observer.disconnect();
-          },{rootMargin:"500px 0px"});
-          if(sectionRef.current) observer.observe(sectionRef.current);
-          return()=>observer.disconnect();
-        },[]);
-        useEffect(()=>{
-          if(!shouldLoad)return;
-          const controller=new AbortController();
-          let startTimer;
-          let preloadTimer;
-          const loadPost=async url=>{
-            const id=postId(url);
-            if(tweets[id]||errors[id])return;
-            try{
-              const response=await fetch(`https://react-tweet.vercel.app/api/tweet/${id}`,{signal:controller.signal});
-              if(!response.ok) throw new Error(`Post request failed with ${response.status}`);
-              const payload=await response.json();
-              if(!payload.data) throw new Error("Post data missing");
-              setTweets(current=>({...current,[id]:payload.data}));
-            }catch(error){
-              if(error.name!=="AbortError") setErrors(current=>({...current,[id]:true}));
-            }
-          };
-          Promise.all(postsToLoad.map(loadPost)).then(()=>{
-            startTimer=window.setTimeout(()=>setReady(true),LOVE_TIMING.startAfterLoadMs);
-            preloadTimer=window.setTimeout(()=>{ Promise.all(postsToPrefetch.map(loadPost)); },LOVE_TIMING.startAfterLoadMs*2);
-          });
-          return()=>{
-            controller.abort();
-            if(startTimer) window.clearTimeout(startTimer);
-            if(preloadTimer) window.clearTimeout(preloadTimer);
-          };
-        },[shouldLoad,isMobile,mobileLoveBatch,desktopLoveBatchKey]);
-        const renderCycle=(posts,columnIndex,isClone)=>e("div",{
-          className:"love-cycle",
-          key:isClone?"clone":"original",
-          "aria-hidden":isClone?"true":undefined,
-          inert:isClone?true:undefined
-        },...posts.map(url=>{const id=postId(url);return e("div",{className:"love-post",key:`${url}-${isClone?"clone":"original"}`},
-          e(TweetCard,{url,tweet:tweets[id],error:errors[id]})
-        );}));
-        const renderColumn=(posts,columnIndex,key)=>e("div",{className:`love-column${ready?" is-ready":""}`,key},
-          e("div",{className:"love-viewport"},
-            e("div",{
-              className:"love-column-track",
-              onAnimationIteration:event=>{
-                if(event.target!==event.currentTarget)return;
-                if(isMobile) setMobileLoveBatch(current=>(current+1)%LOVE_BATCH_COUNT);
-                else advanceLoveColumn(columnIndex);
-              }
-            },renderCycle(posts,columnIndex,false),renderCycle(posts,columnIndex,true))
-          )
-        );
-        return e("section",{ref:sectionRef,className:"love-section",id:"wall-of-love","data-theme":"light"},
-          e("div",{className:"love-inner"},
-            e("div",{className:"love-header"},
-              e("div",null,
-                e("h2",{className:"love-heading"},"Wall of Love"),
-                e("p",{className:"love-intro"},"What our community is saying.")
-              ),
-              e("a",{className:"love-follow",href:"https://x.com/SuperteamDE",target:"_blank",rel:"noreferrer"},"Follow @SuperteamDE on X",e("span",{"aria-hidden":"true"},"→"))
-            ),
-            isMobile
-              ? e("div",{className:"love-mobile","aria-label":"Community posts from X"},renderColumn(mobileLovePosts,0,"mobile"))
-              : e("div",{className:"love-columns","aria-label":"Community posts from X"},
-                  ...loveColumns.map((posts,columnIndex)=>renderColumn(posts,columnIndex,columnIndex))
-                )
-          )
-        );
-      }
-
-      function FAQ(){
-        const [openIndex,setOpenIndex]=useState(0);
-        return e("section",{className:"faq-section",id:"faq"},
-          e("div",{className:"faq-inner"},
-            e("div",{className:"faq-layout"},
-              e("div",{className:"faq-aside"},
-                e("h2",{className:"faq-display"},"Frequently asked questions."),
-                e("p",{className:"faq-intro"},"Can’t find what you’re looking for? Reach out and we’ll point you in the right direction."),
-                e("a",{className:"faq-contact",href:"https://x.com/SuperteamDE",target:"_blank",rel:"noreferrer"},"Ask us on X",e("span",{"aria-hidden":"true"},"↗"))
-              ),
-              e("div",{className:"faq-list"},
-                ...faqItems.map((item,index)=>{
-                  const isOpen=openIndex===index;
-                  const buttonId=`faq-question-${index}`;
-                  const panelId=`faq-answer-${index}`;
-                  return e("article",{className:`faq-item${isOpen?" open":""}`,key:item.question},
-                    e("button",{className:"faq-question",id:buttonId,type:"button","aria-expanded":isOpen,"aria-controls":panelId,onClick:()=>setOpenIndex(isOpen?-1:index)},
-                      e("span",null,item.question),
-                      e("span",{className:"faq-icon","aria-hidden":"true"})
-                    ),
-                    e("div",{className:"faq-panel",id:panelId,role:"region","aria-labelledby":buttonId,"aria-hidden":!isOpen,inert:!isOpen},
-                      e("div",{className:"faq-answer-clip"},
-                        e("div",{className:"faq-answer"},
-                          ...item.paragraphs.map((paragraph,paragraphIndex)=>e("p",{key:paragraphIndex},paragraph)),
-                          item.bullets?e("ul",null,...item.bullets.map(bullet=>e("li",{key:bullet},bullet))):null,
-                          item.closing?e("p",null,item.closing):null
-                        )
-                      )
-                    )
-                  );
-                })
-              )
-            )
-          )
-        );
-      }
-
-      function NewsletterCTA(){
-        const [email,setEmail]=useState("");
-        const [status,setStatus]=useState("idle");
-        const [message,setMessage]=useState("");
-        const inputRef=useRef(null);
-        const timerRef=useRef(null);
-        const controllerRef=useRef(null);
-        const requestTimeoutRef=useRef(null);
-        const emailPattern=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-
-        useEffect(()=>()=>{
-          if(timerRef.current) window.clearTimeout(timerRef.current);
-          if(requestTimeoutRef.current) window.clearTimeout(requestTimeoutRef.current);
-          controllerRef.current?.abort();
-        },[]);
-
-        const handleChange=event=>{
-          setEmail(event.target.value);
-          if(status==="error"){
-            setStatus("idle");
-            setMessage("");
-          }
-        };
-
-        const handleSubmit=async event=>{
-          event.preventDefault();
-          const value=email.trim();
-          if(!emailPattern.test(value)){
-            setStatus("error");
-            setMessage("Enter a valid email address.");
-            inputRef.current?.focus();
-            return;
-          }
-
-          setStatus("loading");
-          setMessage("Adding you to the newsletter…");
-          try{
-            const controller=new AbortController();
-            controllerRef.current=controller;
-            requestTimeoutRef.current=window.setTimeout(()=>controller.abort(),10000);
-            const response=await fetch("/api/newsletter",{
-              method:"POST",
-              headers:{"Content-Type":"application/json"},
-              body:JSON.stringify({email:value,group:"default"}),
-              signal:controller.signal
-            });
-            if(response.status!==201) throw new Error(`Newsletter request failed with ${response.status}`);
-            setEmail("");
-            setStatus("success");
-            setMessage("Thank you for subscribing! Please check your email to confirm your subscription.");
-          }catch(error){
-            setStatus("error");
-            setMessage("We couldn’t complete your subscription. Please try again or use a different email address.");
-            window.requestAnimationFrame(()=>inputRef.current?.focus());
-          }finally{
-            if(requestTimeoutRef.current) window.clearTimeout(requestTimeoutRef.current);
-            requestTimeoutRef.current=null;
-            controllerRef.current=null;
-          }
-        };
-
-        const isLoading=status==="loading";
-        return e("section",{className:"newsletter-section",id:"newsletter"},
-          e("div",{className:"newsletter-accent","aria-hidden":"true"}),
-          e("div",{className:"newsletter-inner"},
-            e("h2",{className:"newsletter-heading"},"Stay close to what’s happening."),
-            e("p",{className:"newsletter-copy"},"Get upcoming events, opportunities, and community updates from Superteam Germany."),
-            status==="success"
-              ? e("div",{className:"newsletter-success",role:"status","aria-live":"polite"},
-                  e("h3",null,"You’re almost there."),
-                  e("p",null,message)
-                )
-              : e(React.Fragment,null,
-                  e("form",{className:`newsletter-form${status==="error"?" has-error":""}`,onSubmit:handleSubmit,noValidate:true},
-                    e("label",{className:"newsletter-label",htmlFor:"newsletter-email"},"Email address"),
-                    e("input",{className:"newsletter-input",id:"newsletter-email",ref:inputRef,type:"email",name:"email",value:email,onChange:handleChange,placeholder:"Email address",autoComplete:"email",inputMode:"email",required:true,disabled:isLoading,"aria-invalid":status==="error","aria-describedby":"newsletter-status"}),
-                    e("button",{className:"newsletter-submit",type:"submit",disabled:isLoading},isLoading?"Subscribing…":"Subscribe")
-                  ),
-                  e("p",{className:`newsletter-status${status==="error"?" is-error":""}`,id:"newsletter-status",role:"status","aria-live":"polite"},message)
-                )
-          )
-        );
-      }
-
-      function Footer(){
-        const footerGroups=[
-          {title:"Navigate",links:[
-              {label:"What We Do",href:"#what-we-do"},
-              {label:"Events",href:"#events"},
-              {label:"Solana Summit Germany",href:"https://de.superteam.fun/solana-summit-germany",external:true},
-              {label:"Team",href:"#team"},
-            {label:"Partners",href:"#partners"},
-            {label:"FAQ",href:"#faq"}
-          ]},
-          {title:"Resources",links:[
-            {label:"Global Hackathon",href:"/buildstation",external:false},
-            {label:"Resources & Docs",href:"https://superteamde.gitbook.io/superteamde",external:true},
-            {label:"Superteam Global",href:"https://superteam.fun",external:true}
-          ]},
-          {title:"Connect",links:[
-            {label:"X",href:"https://x.com/SuperteamDE",external:true},
-            {label:"Discord",href:"https://discord.gg/CVwJhHgFfF",external:true},
-            {label:"Telegram",href:"https://t.me/superteamgermany",external:true},
-            {label:"YouTube",href:"https://www.youtube.com/@SuperteamDE",external:true}
-          ]}
-        ];
-        return e("footer",{className:"site-footer",id:"footer","aria-labelledby":"footer-heading"},
-          e("h2",{className:"site-footer-sr",id:"footer-heading"},"Footer"),
-          e("div",{className:"site-footer-inner"},
-            e("div",{className:"site-footer-main"},
-              e("div",{className:"site-footer-brand"},
-                e("a",{href:"#",className:"site-footer-home","aria-label":"Back to the top"},e("img",{src:"https://de.superteam.fun/images/stLogoWithIcon.svg",alt:"Superteam Germany"})),
-                e("p",{className:"site-footer-tagline"},"Accelerating Internet Capital Markets in Germany.")
-              ),
-              ...footerGroups.map(group=>e("nav",{className:"site-footer-group",key:group.title,"aria-label":group.title},
-                e("h3",null,group.title),
-                e("ul",{className:"site-footer-links"},...group.links.map(link=>e("li",{key:link.label},
-                  e("a",{className:"site-footer-link",href:link.href,target:link.external?"_blank":undefined,rel:link.external?"noreferrer":undefined},link.label,link.external?e("span",{className:"site-footer-arrow","aria-hidden":"true"},"↗"):null)
-                )))
-              ))
-            ),
-            e("div",{className:"site-footer-legal"},
-              e("p",null,"© 2026 Superteam Germany. All rights reserved.")
-            )
-          )
-        );
-      }
-
-      function App(){
-        useSectionReveals();
-        return e(React.Fragment,null,
-          e("main",{className:"hero"},
-            e("div",{className:"shader"},e(Shader)),
-            e("div",{className:"center-protection"}),
-            e("div",{className:"bottom-fade"}),
-            e(HeroNav),
-            e("section",{className:"hero-content"},
-              e("h1",null,"Powering the Next Wave",e("br"),"of ",e("em",null,"Solana Builders")," in Germany"),
-              e("a",{className:"builder-pill",href:"https://t.me/superteamgermany",target:"_blank",rel:"noreferrer","aria-label":"Join the Superteam Germany community on Telegram"},
-                e("span",{className:"avatars","aria-hidden":"true"},
-                  e("img",{src:"/images/hero-optimized/avatar-17-64.webp",alt:"",width:26,height:26,loading:"eager",decoding:"async"}),
-                  e("img",{src:"/images/hero-optimized/avatar-13-64.webp",alt:"",width:26,height:26,loading:"eager",decoding:"async"}),
-                  e("img",{src:"/images/hero-optimized/avatar-12-64.webp",alt:"",width:26,height:26,loading:"eager",decoding:"async"})
-                ),
-                e("span",null,"Join ",e("b",null,"1,000+ builders")," ",e("span",{className:"builder-pill-arrow","aria-hidden":"true"},"↗"))
-              ),
-              e("div",{className:"collage"},
-                heroImg("photo-a","/images/hero-optimized/team-320.webp","/images/hero-optimized/team-320.webp 320w, /images/hero-optimized/team-640.webp 640w, /images/hero-optimized/team-960.webp 960w, /images/hero-optimized/team-1280.webp 1280w","(max-width: 560px) 40vw, (max-width: 800px) 168px, 246px","Superteam Germany team"),
-                heroImg("photo-b","/images/hero-optimized/builders-320.webp","/images/hero-optimized/builders-320.webp 320w, /images/hero-optimized/builders-640.webp 640w, /images/hero-optimized/builders-960.webp 960w, /images/hero-optimized/builders-1280.webp 1280w","(max-width: 560px) 36vw, (max-width: 800px) 177px, 260px","Builders celebrating together at a Superteam Germany event"),
-                heroImg("photo-c","/images/hero-optimized/frontier-demo-day-640.webp","/images/hero-optimized/frontier-demo-day-640.webp 640w, /images/hero-optimized/frontier-demo-day-1080.webp 1080w, /images/hero-optimized/frontier-demo-day-1600.webp 1600w, /images/hero-optimized/frontier-demo-day-2160.webp 2160w","(max-width: 560px) 74vw, (max-width: 800px) 367px, 540px","Superteam Germany Frontier Demo Day community","high"),
-                heroImg("photo-d","/images/hero-optimized/demo-day-320.webp","/images/hero-optimized/demo-day-320.webp 320w, /images/hero-optimized/demo-day-640.webp 640w, /images/hero-optimized/demo-day-960.webp 960w, /images/hero-optimized/demo-day-1280.webp 1280w","(max-width: 560px) 36vw, (max-width: 800px) 177px, 260px","Superteam Germany builders at Demo Day"),
-                heroImg("photo-e","/images/hero-optimized/summit-community-320.webp","/images/hero-optimized/summit-community-320.webp 320w, /images/hero-optimized/summit-community-640.webp 640w, /images/hero-optimized/summit-community-960.webp 960w, /images/hero-optimized/summit-community-1280.webp 1280w","(max-width: 560px) 40vw, (max-width: 800px) 168px, 246px","Superteam Germany community at Solana Summit Germany")
-              )
-            )
-          ),
-          e(ImpactStrip),e(WhatWeDo),e(Events),e(Team),e(Partners),e(WallOfLove),e(SummitRecap),e(FAQ),e(NewsletterCTA),e(Footer)
-        );
-      }
-      createRoot(document.getElementById("root")).render(e(App));
-    </script>
+    <!-- Generated by yarn build:home. Edit the components in src/home. -->
+    <div id="root"><main><header class="hero"><div class="shader" aria-hidden="true"></div><div class="center-protection"></div><div class="bottom-fade"></div><nav class="hero-nav campaign-nav" aria-label="Primary"><a class="brand" href="#" aria-label="Superteam Germany home"><img src="https://de.superteam.fun/images/stLogoWithIcon.svg" alt=""/></a><div class="navlinks"><div class="mobile-navigation" id="mobile-navigation"><a href="#what-we-do" class="desktop-nav-link">What We Do<span aria-hidden="true" data-index="01"></span></a><a href="#events" class="desktop-nav-link">Events<span aria-hidden="true" data-index="02"></span></a><a href="#team" class="desktop-nav-link">Team<span aria-hidden="true" data-index="03"></span></a><a href="#faq" class="desktop-nav-link">FAQ<span aria-hidden="true" data-index="04"></span></a><a class="desktop-nav-link community-link mobile-join" href="https://t.me/superteamgermany" target="_blank" rel="noreferrer">Join Us ↗</a></div><a class="primary-cta" href="/buildstation">Global Hackathon<span aria-hidden="true">→</span></a><a class="mobile-menu-toggle" href="#footer" aria-label="Skip to navigation"><span class="mobile-menu-icon" aria-hidden="true"></span></a></div></nav><section class="hero-content"><h1>Powering the Next Wave <br/>of <em>Solana Builders</em> in Germany</h1><a class="builder-pill" href="https://t.me/superteamgermany" target="_blank" rel="noreferrer" aria-label="Join the Superteam Germany community on Telegram"><span class="avatars" aria-hidden="true"><img src="/images/hero-optimized/avatar-17-64.webp" alt="" width="26" height="26" loading="eager" decoding="async"/><img src="/images/hero-optimized/avatar-13-64.webp" alt="" width="26" height="26" loading="eager" decoding="async"/><img src="/images/hero-optimized/avatar-12-64.webp" alt="" width="26" height="26" loading="eager" decoding="async"/></span><span>Join <b>1,000+ builders</b> <span class="builder-pill-arrow" aria-hidden="true">↗</span></span></a><div class="collage"><figure class="tile photo-a"><img src="/images/hero-optimized/team-320.webp" srcSet="/images/hero-optimized/team-320.webp 320w, /images/hero-optimized/team-640.webp 640w, /images/hero-optimized/team-960.webp 960w, /images/hero-optimized/team-1280.webp 1280w" sizes="(max-width: 560px) 40vw, (max-width: 800px) 168px, 246px" alt="Superteam Germany team" width="3" height="2" loading="eager" decoding="async" fetchpriority="auto"/></figure><figure class="tile photo-b"><img src="/images/hero-optimized/builders-320.webp" srcSet="/images/hero-optimized/builders-320.webp 320w, /images/hero-optimized/builders-640.webp 640w, /images/hero-optimized/builders-960.webp 960w, /images/hero-optimized/builders-1280.webp 1280w" sizes="(max-width: 560px) 36vw, (max-width: 800px) 177px, 260px" alt="Builders celebrating together at a Superteam Germany event" width="3" height="2" loading="eager" decoding="async" fetchpriority="auto"/></figure><figure class="tile photo-c"><img src="/images/hero-optimized/frontier-demo-day-640.webp" srcSet="/images/hero-optimized/frontier-demo-day-640.webp 640w, /images/hero-optimized/frontier-demo-day-1080.webp 1080w, /images/hero-optimized/frontier-demo-day-1600.webp 1600w, /images/hero-optimized/frontier-demo-day-2160.webp 2160w" sizes="(max-width: 560px) 74vw, (max-width: 800px) 367px, 540px" alt="Superteam Germany Frontier Demo Day community" width="3" height="2" loading="eager" decoding="async" fetchpriority="high"/></figure><figure class="tile photo-d"><img src="/images/hero-optimized/demo-day-320.webp" srcSet="/images/hero-optimized/demo-day-320.webp 320w, /images/hero-optimized/demo-day-640.webp 640w, /images/hero-optimized/demo-day-960.webp 960w, /images/hero-optimized/demo-day-1280.webp 1280w" sizes="(max-width: 560px) 36vw, (max-width: 800px) 177px, 260px" alt="Superteam Germany builders at Demo Day" width="3" height="2" loading="eager" decoding="async" fetchpriority="auto"/></figure><figure class="tile photo-e"><img src="/images/hero-optimized/summit-community-320.webp" srcSet="/images/hero-optimized/summit-community-320.webp 320w, /images/hero-optimized/summit-community-640.webp 640w, /images/hero-optimized/summit-community-960.webp 960w, /images/hero-optimized/summit-community-1280.webp 1280w" sizes="(max-width: 560px) 40vw, (max-width: 800px) 168px, 246px" alt="Superteam Germany community at Solana Summit Germany" width="3" height="2" loading="eager" decoding="async" fetchpriority="auto"/></figure></div></section></header><section class="impact-strip" aria-label="Superteam Germany impact"><div class="impact-inner"><article class="impact-stat"><p class="impact-value"><span><span aria-hidden="true" class="impact-animation"></span><span class="impact-total">1,000+</span></span></p><p class="impact-label">Builders Impacted</p><p class="impact-copy">Through workshops, hackathons and community events across Germany.</p></article><article class="impact-stat"><p class="impact-value"><span><span aria-hidden="true" class="impact-animation"></span><span class="impact-total">100+</span></span></p><p class="impact-label">Startups Accelerated</p><p class="impact-copy">Projects supported from their first build through launch and growth.</p></article><article class="impact-stat"><p class="impact-value"><span><span aria-hidden="true" class="impact-animation"></span><span class="impact-total">€470K+</span></span></p><p class="impact-label">Funds Distributed</p><p class="impact-copy">Grants and bounties distributed to builders and teams.</p></article><article class="impact-stat"><p class="impact-value"><span><span aria-hidden="true" class="impact-animation"></span><span class="impact-total">€5M+</span></span></p><p class="impact-label">GDP Raised</p><p class="impact-copy">Capital raised, originated and invoiced by community members.</p></article></div></section><section class="what-we-do" id="what-we-do"><div class="section-inner"><h2 class="section-label">What We Do</h2><p class="what-we-do-intro">Hands-on support to help builders and founders launch, grow and succeed across the Solana ecosystem.</p><div class="pillars static-pillars"><article class="pillar active"><div class="pillar-bg" style="background-image:url(https://de.superteam.fun/images/hero/17.jpg)"></div><div class="collapsed-label" aria-hidden="true"><span class="number">01</span><span class="vertical" data-label="Builder &amp; Founder Support"></span></div><div class="expanded-content"><h3>Builder &amp; Founder Support</h3><p>Product and technical guidance that helps teams ship, with hands-on support throughout hackathons, bounties and ecosystem programs.</p></div></article><article class="pillar active"><div class="pillar-bg" style="background-image:url(https://de.superteam.fun/images/what-we-do/10.jpeg)"></div><div class="collapsed-label" aria-hidden="true"><span class="number">02</span><span class="vertical" data-label="Capital &amp; Fundraising"></span></div><div class="expanded-content"><h3>Capital &amp; Fundraising</h3><p>Connecting promising projects with capital while helping founders strengthen their positioning and prepare for investor conversations.</p></div></article><article class="pillar active"><div class="pillar-bg" style="background-image:url(https://de.superteam.fun/images/what-we-do/7.jpeg)"></div><div class="collapsed-label" aria-hidden="true"><span class="number">03</span><span class="vertical" data-label="Growth &amp; Distribution"></span></div><div class="expanded-content"><h3>Growth &amp; Distribution</h3><p>Practical go-to-market support plus access to community and ecosystem channels across Germany and the wider Superteam network.</p></div></article><article class="pillar active"><div class="pillar-bg" style="background-image:url(/images/new-site/_T6_0970.jpg)"></div><div class="collapsed-label" aria-hidden="true"><span class="number">04</span><span class="vertical" data-label="Talent &amp; Hiring"></span></div><div class="expanded-content"><h3>Talent &amp; Hiring</h3><p>Bringing developers, designers and operators together with teams, supporting both early team formation and long-term growth.</p></div></article><article class="pillar active"><div class="pillar-bg" style="background-image:url(/images/new-site/_T6_2752.jpg)"></div><div class="collapsed-label" aria-hidden="true"><span class="number">05</span><span class="vertical" data-label="Ecosystem &amp; Community"></span></div><div class="expanded-content"><h3>Ecosystem &amp; Community</h3><p>Events, education and ecosystem coordination that create a welcoming home for builders and showcase their work globally.</p></div></article><article class="pillar active"><div class="pillar-bg" style="background-image:url(/images/new-site/frankfurt.jpg)"></div><div class="collapsed-label" aria-hidden="true"><span class="number">06</span><span class="vertical" data-label="Institutional Engagement"></span></div><div class="expanded-content"><h3>Institutional Engagement</h3><p>Connecting builders with established organizations and supporting conversations that can lead to meaningful real-world adoption.</p></div></article></div></div></section><section class="events-section" id="events"><div class="events-inner"><div class="events-layout"><div class="events-copy"><h2>Join us for our upcoming events.</h2><p class="events-intro">Join builders, founders and operators at Superteam Germany gatherings across the country.</p><a class="luma-link" href="https://luma.com/SuperteamGermany" target="_blank" rel="noreferrer">View all on Luma ↗</a></div><div><div class="luma-shell"><iframe src="https://luma.com/embed/calendar/cal-rMdmYCRWtrzLUwa/events" width="600" height="450" frameBorder="0" allowfullscreen="" aria-hidden="false" tabindex="0" title="Upcoming Superteam Germany events" loading="lazy"></iframe></div></div></div></div></section><section class="team-section" id="team"><div class="team-inner"><div class="team-header"><div><h2 class="team-heading">Team</h2><p class="team-intro">The team growing Solana across Germany.</p></div></div><div class="team-track"><article class="team-card"><div class="team-portrait"><img src="/images/new-site/patti-example.jpg" alt="Portrait of Patricia Albrecht" style="object-position:center"/><div class="team-card-copy"><h3>Patricia Albrecht</h3><p class="team-role">Lead</p><div class="team-social-links"><a class="team-social-link" href="https://x.com/pattiruss_" target="_blank" rel="noreferrer" aria-label="Patricia Albrecht on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.71 10.62 20.41 3h-1.59l-5.82 6.62L8.35 3H3l7.03 10.01L3 21h1.59l6.15-6.99L15.65 21H21l-7.29-10.38Zm-2.18 2.47-.71-.99-5.67-7.93h2.44l4.57 6.39.71.99 5.95 8.32h-2.44l-4.85-6.78Z"></path></svg></a><a class="team-social-link" href="https://www.linkedin.com/in/pattiruss/" target="_blank" rel="noreferrer" aria-label="Patricia Albrecht on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.34 3.5A2.34 2.34 0 1 1 5.34 8a2.34 2.34 0 0 1 0-4.5ZM3.32 9.66h4.04V21H3.32V9.66Zm6.58 0h3.87v1.55h.05c.54-1.02 1.86-2.09 3.83-2.09 4.1 0 4.86 2.7 4.86 6.21V21h-4.04v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.31-1.93 2.65V21H9.9V9.66Z"></path></svg></a></div></div></div></article><article class="team-card"><div class="team-portrait"><img src="https://de.superteam.fun/images/summit-germany/carlo-abdel-nour.jpeg" alt="Portrait of Carlo Abdel-Nour" style="object-position:center 30%"/><div class="team-card-copy"><h3>Carlo Abdel-Nour</h3><p class="team-role">Community &amp; Events Lead</p><div class="team-social-links"><a class="team-social-link" href="https://x.com/zCase_" target="_blank" rel="noreferrer" aria-label="Carlo Abdel-Nour on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.71 10.62 20.41 3h-1.59l-5.82 6.62L8.35 3H3l7.03 10.01L3 21h1.59l6.15-6.99L15.65 21H21l-7.29-10.38Zm-2.18 2.47-.71-.99-5.67-7.93h2.44l4.57 6.39.71.99 5.95 8.32h-2.44l-4.85-6.78Z"></path></svg></a><a class="team-social-link" href="https://www.linkedin.com/in/carlo-abdel-nour/" target="_blank" rel="noreferrer" aria-label="Carlo Abdel-Nour on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.34 3.5A2.34 2.34 0 1 1 5.34 8a2.34 2.34 0 0 1 0-4.5ZM3.32 9.66h4.04V21H3.32V9.66Zm6.58 0h3.87v1.55h.05c.54-1.02 1.86-2.09 3.83-2.09 4.1 0 4.86 2.7 4.86 6.21V21h-4.04v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.31-1.93 2.65V21H9.9V9.66Z"></path></svg></a></div></div></div></article><article class="team-card"><div class="team-portrait"><img src="https://de.superteam.fun/images/summit-germany/sam-new.jpg" alt="Portrait of Samantha Merlivat" style="object-position:center 26%"/><div class="team-card-copy"><h3>Samantha Merlivat</h3><p class="team-role">Growth</p><div class="team-social-links"><a class="team-social-link" href="https://x.com/sammrvt" target="_blank" rel="noreferrer" aria-label="Samantha Merlivat on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.71 10.62 20.41 3h-1.59l-5.82 6.62L8.35 3H3l7.03 10.01L3 21h1.59l6.15-6.99L15.65 21H21l-7.29-10.38Zm-2.18 2.47-.71-.99-5.67-7.93h2.44l4.57 6.39.71.99 5.95 8.32h-2.44l-4.85-6.78Z"></path></svg></a><a class="team-social-link" href="https://www.linkedin.com/in/samantha-merlivat/" target="_blank" rel="noreferrer" aria-label="Samantha Merlivat on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.34 3.5A2.34 2.34 0 1 1 5.34 8a2.34 2.34 0 0 1 0-4.5ZM3.32 9.66h4.04V21H3.32V9.66Zm6.58 0h3.87v1.55h.05c.54-1.02 1.86-2.09 3.83-2.09 4.1 0 4.86 2.7 4.86 6.21V21h-4.04v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.31-1.93 2.65V21H9.9V9.66Z"></path></svg></a></div></div></div></article><article class="team-card"><div class="team-portrait"><img src="/images/new-site/emilia.jpeg" alt="Portrait of Thuy Emilia Dang" style="object-position:center"/><div class="team-card-copy"><h3>Thuy Emilia Dang</h3><p class="team-role">Social Media Marketing</p><div class="team-social-links"><a class="team-social-link" href="https://x.com/TED3166" target="_blank" rel="noreferrer" aria-label="Thuy Emilia Dang on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.71 10.62 20.41 3h-1.59l-5.82 6.62L8.35 3H3l7.03 10.01L3 21h1.59l6.15-6.99L15.65 21H21l-7.29-10.38Zm-2.18 2.47-.71-.99-5.67-7.93h2.44l4.57 6.39.71.99 5.95 8.32h-2.44l-4.85-6.78Z"></path></svg></a><a class="team-social-link" href="https://www.linkedin.com/in/thuy-emilia-dang/" target="_blank" rel="noreferrer" aria-label="Thuy Emilia Dang on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.34 3.5A2.34 2.34 0 1 1 5.34 8a2.34 2.34 0 0 1 0-4.5ZM3.32 9.66h4.04V21H3.32V9.66Zm6.58 0h3.87v1.55h.05c.54-1.02 1.86-2.09 3.83-2.09 4.1 0 4.86 2.7 4.86 6.21V21h-4.04v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.31-1.93 2.65V21H9.9V9.66Z"></path></svg></a></div></div></div></article><article class="team-card"><div class="team-portrait"><img src="https://de.superteam.fun/images/summit-germany/merdan-aslan-speaker.jpg" alt="Portrait of Merdan Aslan" style="object-position:center 24%"/><div class="team-card-copy"><h3>Merdan Aslan</h3><p class="team-role">Developer Relations</p><div class="team-social-links"><a class="team-social-link" href="https://x.com/merdussss" target="_blank" rel="noreferrer" aria-label="Merdan Aslan on X"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.71 10.62 20.41 3h-1.59l-5.82 6.62L8.35 3H3l7.03 10.01L3 21h1.59l6.15-6.99L15.65 21H21l-7.29-10.38Zm-2.18 2.47-.71-.99-5.67-7.93h2.44l4.57 6.39.71.99 5.95 8.32h-2.44l-4.85-6.78Z"></path></svg></a><a class="team-social-link" href="https://www.linkedin.com/in/merdan-aslan-1aba4740b/" target="_blank" rel="noreferrer" aria-label="Merdan Aslan on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.34 3.5A2.34 2.34 0 1 1 5.34 8a2.34 2.34 0 0 1 0-4.5ZM3.32 9.66h4.04V21H3.32V9.66Zm6.58 0h3.87v1.55h.05c.54-1.02 1.86-2.09 3.83-2.09 4.1 0 4.86 2.7 4.86 6.21V21h-4.04v-5.02c0-1.2-.02-2.74-1.67-2.74-1.67 0-1.93 1.31-1.93 2.65V21H9.9V9.66Z"></path></svg></a></div></div></div></article></div></div></section><section class="partners-section" id="partners"><div class="partners-inner"><div class="partners-header"><h2 class="partners-heading" id="partners-heading">Ecosystem Partners</h2><p class="partners-intro">Our top-tier collaborators.</p></div></div><div class="partners-marquee" role="region" aria-labelledby="partners-heading"><div class="partners-track"><div class="partners-cycle"><a class="partner-link" href="https://solana.org/" target="_blank" rel="noreferrer" title="Solana Foundation" aria-label="Visit Solana Foundation" data-partner="Solana Foundation"><img class="partner-logo" src="/images/new-site/partners/solana-foundation.png" alt="Solana Foundation"/></a><a class="partner-link" href="https://www.visa.com/" target="_blank" rel="noreferrer" title="Visa" aria-label="Visit Visa" data-partner="Visa"><img class="partner-logo" src="/images/new-site/partners/visa-brandmark-blue-1960x622.png" alt="Visa"/></a><a class="partner-link" href="https://www.okx.com/" target="_blank" rel="noreferrer" title="OKX" aria-label="Visit OKX" data-partner="OKX"><img class="partner-logo" src="/images/summit-germany/partners/OKX_id7gsDJl-c_0.png" alt="OKX"/></a><a class="partner-link" href="https://stakingfacilities.com/" target="_blank" rel="noreferrer" title="Staking Facilities" aria-label="Visit Staking Facilities" data-partner="Staking Facilities"><img class="partner-logo" src="/images/summit-germany/partners/stacking-facilities.png" alt="Staking Facilities"/></a><a class="partner-link" href="https://jup.ag/" target="_blank" rel="noreferrer" title="Jupiter" aria-label="Visit Jupiter" data-partner="Jupiter"><img class="partner-logo" src="/images/summit-germany/partners/jupiter-white.svg" alt="Jupiter"/></a><a class="partner-link" href="https://www.solvewithvia.com/" target="_blank" rel="noreferrer" title="VIA" aria-label="Visit VIA" data-partner="VIA"><img class="partner-logo" src="/images/summit-germany/partners/VIA-Logo-White.png" alt="VIA"/></a><a class="partner-link" href="https://arcium.com/" target="_blank" rel="noreferrer" title="Arcium" aria-label="Visit Arcium" data-partner="Arcium"><img class="partner-logo" src="/images/summit-germany/partners/arcium-logo.svg" alt="Arcium"/></a><a class="partner-link" href="https://tangem.com/en" target="_blank" rel="noreferrer" title="Tangem" aria-label="Visit Tangem" data-partner="Tangem"><img class="partner-logo" src="/images/summit-germany/partners/tangem.png" alt="Tangem"/></a><a class="partner-link" href="https://www.cudis.xyz/" target="_blank" rel="noreferrer" title="CUDIS" aria-label="Visit CUDIS" data-partner="CUDIS"><img class="partner-logo" src="/images/summit-germany/partners/CUDIS_Wordmark_White.svg" alt="CUDIS"/></a><a class="partner-link" href="https://www.buddiesforpaws.org/" target="_blank" rel="noreferrer" title="Buddies for Paws" aria-label="Visit Buddies for Paws" data-partner="Buddies for Paws"><img class="partner-logo" src="/images/summit-germany/partners/BFP-master-orange.svg" alt="Buddies for Paws"/></a><a class="partner-link" href="https://solanaspaces.com/" target="_blank" rel="noreferrer" title="Solana Spaces" aria-label="Visit Solana Spaces" data-partner="Solana Spaces"><img class="partner-logo" src="/images/new-site/partners/solana-spaces.png" alt="Solana Spaces"/></a><a class="partner-link" href="https://solanamobile.com/seeker" target="_blank" rel="noreferrer" title="Seeker" aria-label="Visit Seeker" data-partner="Seeker"><img class="partner-logo" src="/images/summit-germany/partners/seeker.png" alt="Seeker"/></a><a class="partner-link" href="https://talent.superteam.fun/" target="_blank" rel="noreferrer" title="Superteam Talent" aria-label="Visit Superteam Talent" data-partner="Superteam Talent"><img class="partner-logo" src="/images/summit-germany/partners/superteam-talent.png" alt="Superteam Talent"/></a><a class="partner-link" href="https://www.pudgypenguins.com/" target="_blank" rel="noreferrer" title="Pudgy Penguins" aria-label="Visit Pudgy Penguins" data-partner="Pudgy Penguins"><img class="partner-logo" src="/images/summit-germany/partners/pudgy-penguins.png" alt="Pudgy Penguins"/></a></div><div class="partners-cycle" aria-hidden="true"><a class="partner-link" href="https://solana.org/" target="_blank" rel="noreferrer" title="Solana Foundation" aria-label="Visit Solana Foundation" data-partner="Solana Foundation" tabindex="-1"><img class="partner-logo" src="/images/new-site/partners/solana-foundation.png" alt=""/></a><a class="partner-link" href="https://www.visa.com/" target="_blank" rel="noreferrer" title="Visa" aria-label="Visit Visa" data-partner="Visa" tabindex="-1"><img class="partner-logo" src="/images/new-site/partners/visa-brandmark-blue-1960x622.png" alt=""/></a><a class="partner-link" href="https://www.okx.com/" target="_blank" rel="noreferrer" title="OKX" aria-label="Visit OKX" data-partner="OKX" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/OKX_id7gsDJl-c_0.png" alt=""/></a><a class="partner-link" href="https://stakingfacilities.com/" target="_blank" rel="noreferrer" title="Staking Facilities" aria-label="Visit Staking Facilities" data-partner="Staking Facilities" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/stacking-facilities.png" alt=""/></a><a class="partner-link" href="https://jup.ag/" target="_blank" rel="noreferrer" title="Jupiter" aria-label="Visit Jupiter" data-partner="Jupiter" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/jupiter-white.svg" alt=""/></a><a class="partner-link" href="https://www.solvewithvia.com/" target="_blank" rel="noreferrer" title="VIA" aria-label="Visit VIA" data-partner="VIA" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/VIA-Logo-White.png" alt=""/></a><a class="partner-link" href="https://arcium.com/" target="_blank" rel="noreferrer" title="Arcium" aria-label="Visit Arcium" data-partner="Arcium" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/arcium-logo.svg" alt=""/></a><a class="partner-link" href="https://tangem.com/en" target="_blank" rel="noreferrer" title="Tangem" aria-label="Visit Tangem" data-partner="Tangem" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/tangem.png" alt=""/></a><a class="partner-link" href="https://www.cudis.xyz/" target="_blank" rel="noreferrer" title="CUDIS" aria-label="Visit CUDIS" data-partner="CUDIS" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/CUDIS_Wordmark_White.svg" alt=""/></a><a class="partner-link" href="https://www.buddiesforpaws.org/" target="_blank" rel="noreferrer" title="Buddies for Paws" aria-label="Visit Buddies for Paws" data-partner="Buddies for Paws" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/BFP-master-orange.svg" alt=""/></a><a class="partner-link" href="https://solanaspaces.com/" target="_blank" rel="noreferrer" title="Solana Spaces" aria-label="Visit Solana Spaces" data-partner="Solana Spaces" tabindex="-1"><img class="partner-logo" src="/images/new-site/partners/solana-spaces.png" alt=""/></a><a class="partner-link" href="https://solanamobile.com/seeker" target="_blank" rel="noreferrer" title="Seeker" aria-label="Visit Seeker" data-partner="Seeker" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/seeker.png" alt=""/></a><a class="partner-link" href="https://talent.superteam.fun/" target="_blank" rel="noreferrer" title="Superteam Talent" aria-label="Visit Superteam Talent" data-partner="Superteam Talent" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/superteam-talent.png" alt=""/></a><a class="partner-link" href="https://www.pudgypenguins.com/" target="_blank" rel="noreferrer" title="Pudgy Penguins" aria-label="Visit Pudgy Penguins" data-partner="Pudgy Penguins" tabindex="-1"><img class="partner-logo" src="/images/summit-germany/partners/pudgy-penguins.png" alt=""/></a></div></div></div></section><section class="love-section" id="wall-of-love" data-theme="light"><div class="love-inner"><div class="love-header"><div><h2 class="love-heading">Wall of Love</h2><p class="love-intro">What our community is saying.</p></div><a class="love-follow" href="https://x.com/SuperteamDE" target="_blank" rel="noreferrer">Follow @SuperteamDE on X<span aria-hidden="true">→</span></a></div></div></section><section class="summit-section" id="summit"><div class="summit-inner"><div class="summit-header"><div><h2 class="summit-heading">Solana Summit Germany</h2><p class="summit-intro">Germany’s flagship Solana gathering—bringing builders, founders and institutions together in Berlin.</p></div><a class="summit-link" href="https://de.superteam.fun/solana-summit-germany" target="_blank" rel="noreferrer">Explore the Summit ↗</a></div></div><div class="summit-gallery" role="region" aria-label="Solana Summit Germany photo highlights"><div class="summit-photo-marquee"><div class="summit-photo-track"><div class="summit-photo-cycle"><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0653.jpg" alt="Speaker presenting Berlin&#x27;s startup ecosystem at Solana Summit Germany" loading="eager" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0706.jpg" alt="Aditya Shetty and Mert Mumtaz in conversation on the Summit stage" loading="eager" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0819.jpg" alt="Attendee playing golf beside the Spree during Solana Summit Germany" loading="eager" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_1316.jpg" alt="Lamborghini beside the Spree and Oberbaum Bridge at Solana Summit Germany" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0970.jpg" alt="Community members gathering at the Superteam Talent booth" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_1126.jpg" alt="Audience watching a Solana Summit Germany presentation" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_1598.jpg" alt="Trading Cup winner receiving the first-place award" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0009.jpg" alt="Outdoor interview beside the Spree at Solana Summit Germany" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0022.jpg" alt="Attendees gathering outside the riverside Summit venue" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0044.jpg" alt="Solana Summit Germany attendees on the riverside terrace" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0439.jpg" alt="Superteam hosts welcoming guests beside the Summit Lamborghini" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0048.jpg" alt="Attendees exploring the event merchandise area" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0137.jpg" alt="Competitors at the live Trading Cup final" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0174.jpg" alt="Trading Cup presenter speaking after the competition" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0207.jpg" alt="Solana Summit Germany community group on stage" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0391.jpg" alt="Solana Summit Germany welcome and merchandise desk" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0478.jpg" alt="Superteam Germany builders posing with the Summit Lamborghini" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0402.jpg" alt="Crowd arriving at the Solana Summit Germany venue" loading="lazy" decoding="async"/></figure></div><div class="summit-photo-cycle" aria-hidden="true"><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0653.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0706.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0819.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_1316.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0970.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_1126.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_1598.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0009.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0022.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0044.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0439.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0048.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0137.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0174.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/OTL_0207.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0391.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0478.jpg" alt="" loading="lazy" decoding="async"/></figure><figure class="summit-photo"><img src="/images/new-site/summit/web/_T6_0402.jpg" alt="" loading="lazy" decoding="async"/></figure></div></div></div></div><a class="summit-lambo" href="https://de.superteam.fun/solana-summit-germany" target="_blank" rel="noreferrer" aria-label="Explore Solana Summit Germany"><img src="/images/new-site/summit-gold-aventador-pixel.png" alt="" loading="lazy" decoding="async"/></a></section><section class="faq-section" id="faq"><div class="faq-inner"><div class="faq-layout"><div class="faq-aside"><h2 class="faq-display">Frequently asked questions.</h2><p class="faq-intro">Can’t find what you’re looking for? Reach out and we’ll point you in the right direction.</p><a class="faq-contact" href="https://x.com/SuperteamDE" target="_blank" rel="noreferrer">Ask us on X<span aria-hidden="true">↗</span></a></div><div class="faq-list"><details class="faq-item" name="faq" open=""><summary class="faq-question" id="faq-question-0"><span>What is Superteam Germany?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-panel" id="faq-answer-0"><div class="faq-answer-clip"><div class="faq-answer"><p>Superteam Germany is a community for founders, developers, creators, operators and institutions building in the Solana ecosystem. We help people find collaborators, opportunities, events and practical support to build and grow.</p></div></div></div></details><details class="faq-item" name="faq"><summary class="faq-question" id="faq-question-1"><span>What opportunities are available?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-panel" id="faq-answer-1"><div class="faq-answer-clip"><div class="faq-answer"><p>The community connects people with events, hackathons, bounties, grants, jobs, mentorship and introductions across the wider Solana ecosystem. Opportunities vary throughout the year and are shared through our community channels.</p></div></div></div></details><details class="faq-item" name="faq"><summary class="faq-question" id="faq-question-2"><span>Do I need to be a developer to get involved?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-panel" id="faq-answer-2"><div class="faq-answer-clip"><div class="faq-answer"><p>No. Developers are an important part of the community, but strong ecosystems also need founders, designers, marketers, creators, community leaders, investors, researchers and operators. What matters is that you want to contribute and create useful work.</p></div></div></div></details><details class="faq-item" name="faq"><summary class="faq-question" id="faq-question-3"><span>How do I become a member?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-panel" id="faq-answer-3"><div class="faq-answer-clip"><div class="faq-answer"><p>Official membership is invite-only and recognizes people who consistently contribute to the ecosystem. German citizenship, residency or a German entity is not required. Strong candidates typically demonstrate:</p><ul><li>Proof of work in the Solana ecosystem</li><li>Meaningful contributions to the Germany community</li><li>Recommendations from at least two existing members</li></ul><p>You do not need to be an official member to attend events, participate in the community, contribute or explore opportunities.</p></div></div></div></details><details class="faq-item" name="faq"><summary class="faq-question" id="faq-question-4"><span>How can projects partner with us?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-panel" id="faq-answer-4"><div class="faq-answer-clip"><div class="faq-answer"><p>Projects can work with Superteam Germany through sponsored or co-hosted events, bounty programs, ecosystem initiatives, community activations and opportunities for local talent. Reach out through our official channels and tell us what you want to achieve.</p></div></div></div></details><details class="faq-item" name="faq"><summary class="faq-question" id="faq-question-5"><span>Is Superteam Germany only for Germans?</span><span class="faq-icon" aria-hidden="true"></span></summary><div class="faq-panel" id="faq-answer-5"><div class="faq-answer-clip"><div class="faq-answer"><p>No. German citizenship, residency or a German entity is not required. Our focus is the Solana ecosystem in Germany, and we welcome people from anywhere who want to contribute meaningfully to that community.</p></div></div></div></details></div></div></div></section><section class="newsletter-section" id="newsletter"><div class="newsletter-accent" aria-hidden="true"></div><div class="newsletter-inner"><h2 class="newsletter-heading">Stay close to what’s happening.</h2><p class="newsletter-copy">Get upcoming events, opportunities, and community updates from Superteam Germany.</p><form class="newsletter-form" method="post" action="/api/newsletter" novalidate=""><label class="newsletter-label" for="newsletter-email">Email address</label><input class="newsletter-input" id="newsletter-email" type="email" name="email" placeholder="Email address" autoComplete="email" inputMode="email" required="" disabled="" aria-invalid="false" aria-describedby="newsletter-status" value=""/><button class="newsletter-submit" type="submit" disabled="">Subscribe</button></form><p class="newsletter-status" id="newsletter-status" role="status" aria-live="polite">Enable JavaScript to subscribe to the newsletter.</p></div></section></main><footer class="site-footer" id="footer" aria-labelledby="footer-heading"><h2 class="site-footer-sr" id="footer-heading">Footer</h2><div class="site-footer-inner"><div class="site-footer-main"><div class="site-footer-brand"><a href="#" class="site-footer-home" aria-label="Back to the top"><img src="https://de.superteam.fun/images/stLogoWithIcon.svg" alt="Superteam Germany"/></a><p class="site-footer-tagline">Accelerating Internet Capital Markets in Germany.</p></div><nav class="site-footer-group" aria-label="Navigate"><h3>Navigate</h3><ul class="site-footer-links"><li><a class="site-footer-link" href="#what-we-do">What We Do</a></li><li><a class="site-footer-link" href="#events">Events</a></li><li><a class="site-footer-link" href="https://de.superteam.fun/solana-summit-germany" target="_blank" rel="noreferrer">Solana Summit Germany<span class="site-footer-arrow" aria-hidden="true">↗</span></a></li><li><a class="site-footer-link" href="#team">Team</a></li><li><a class="site-footer-link" href="#partners">Partners</a></li><li><a class="site-footer-link" href="#faq">FAQ</a></li></ul></nav><nav class="site-footer-group" aria-label="Resources"><h3>Resources</h3><ul class="site-footer-links"><li><a class="site-footer-link" href="/buildstation">Global Hackathon</a></li><li><a class="site-footer-link" href="https://superteam.fun/earn/grants" target="_blank" rel="noreferrer">Grants<span class="site-footer-arrow" aria-hidden="true">↗</span></a></li><li><a class="site-footer-link" href="/blog">Blog</a></li><li><a class="site-footer-link" href="/insights">Insights</a></li><li><a class="site-footer-link" href="https://superteamde.gitbook.io/superteamde" target="_blank" rel="noreferrer">Resources &amp; Docs<span class="site-footer-arrow" aria-hidden="true">↗</span></a></li><li><a class="site-footer-link" href="https://superteam.fun" target="_blank" rel="noreferrer">Superteam Global<span class="site-footer-arrow" aria-hidden="true">↗</span></a></li></ul></nav><nav class="site-footer-group" aria-label="Connect"><h3>Connect</h3><ul class="site-footer-links"><li><a class="site-footer-link" href="https://x.com/SuperteamDE" target="_blank" rel="noreferrer">X<span class="site-footer-arrow" aria-hidden="true">↗</span></a></li><li><a class="site-footer-link" href="https://discord.gg/CVwJhHgFfF" target="_blank" rel="noreferrer">Discord<span class="site-footer-arrow" aria-hidden="true">↗</span></a></li><li><a class="site-footer-link" href="https://t.me/superteamgermany" target="_blank" rel="noreferrer">Telegram<span class="site-footer-arrow" aria-hidden="true">↗</span></a></li><li><a class="site-footer-link" href="https://www.youtube.com/@SuperteamDE" target="_blank" rel="noreferrer">YouTube<span class="site-footer-arrow" aria-hidden="true">↗</span></a></li></ul></nav></div><div class="site-footer-legal"><p>© 2026 Superteam Germany. All rights reserved.</p></div></div></footer></div>
+    <!-- End generated homepage -->
+    <script type="module" src="/site/home-assets/home.js"></script>
   </body>
 </html>

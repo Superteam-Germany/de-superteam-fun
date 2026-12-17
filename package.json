@@ -10,14 +10,20 @@
     "studio"
   ],
   "resolutions": {
+    "cross-spawn": "7.1.2",
+    "dompurify": "3.5.1",
+    "follow-redirects": "1.16.3",
     "form-data": "4.0.6",
     "postcss": "8.5.28",
+    "sharp": "0.35.6",
     "tar": "7.5.21",
-    "tar-fs": "2.1.4"
+    "tar-fs": "2.1.4",
+    "vite": "6.4.6"
   },
   "scripts": {
-    "dev": "next dev",
-    "build": "cd studio && yarn build && cd .. && next build",
+    "build:home": "node scripts/build-home.mjs",
+    "dev": "yarn build:home && next dev",
+    "build": "yarn build:home && cd studio && yarn build && cd .. && next build",
     "start": "next start",
     "lint": "next lint"
   },
@@ -41,11 +47,11 @@
     "embla-carousel-autoplay": "^8.0.0-rc12",
     "embla-carousel-react": "^8.0.0-rc11",
     "eslint": "8.57.1",
-    "eslint-config-next": "15.5.24",
+    "eslint-config-next": "15.5.31",
     "framer-motion": "^10.16.0",
     "jsonwebtoken": "9.0.3",
     "lucide-react": "^0.525.0",
-    "next": "15.5.24",
+    "next": "15.5.31",
     "next-sanity": "9.12.3",
     "postcss": "8.5.28",
     "react": "18.3.1",
@@ -63,7 +69,11 @@
     "zod": "^3.22.2"
   },
   "devDependencies": {
+    "@paper-design/shaders-react": "0.0.80",
     "@types/jsonwebtoken": "^9.0.7",
-    "sharp": "0.35.4"
+    "node-html-parser": "6.1.13",
+    "react-tweet": "3.3.1",
+    "sharp": "0.35.6",
+    "vite": "6.4.6"
   }
 }

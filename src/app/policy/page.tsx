@@ -23,7 +23,7 @@ const policy = () => {
   return (
     <>
       <section className="container  py-24 px-4 space-y-10">
-        <h2>Privacy Policy</h2>
+        <h1 className="text-h2">Privacy Policy</h1>
 
         <p>
           We are very delighted that you have shown interest in our enterprise.

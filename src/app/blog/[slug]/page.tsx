@@ -1,9 +1,8 @@
 import { Button } from "@/components/button";
-import { Heading, Subheading } from "@/components/text";
+import { Subheading } from "@/components/text";
 import { image } from "./../../../../studio/image";
 import { getPost } from "./../../../../studio/queries";
 import { ChevronLeftIcon } from "@heroicons/react/16/solid";
-import dayjs from "dayjs";
 import type { Metadata } from "next";
 import { PortableText } from "next-sanity";
 import { notFound } from "next/navigation";
@@ -48,7 +47,8 @@ export async function generateMetadata({
           title: post.title,
           description,
           type: "article",
-          publishedTime: post.publishedAt,
+          publishedTime: post.publishedAt || undefined,
+          modifiedTime: post._updatedAt,
           authors: [post.author?.name],
           url: `${baseUrl}/blog/${slug}`,
           siteName: "Superteam Germany",
@@ -84,13 +84,20 @@ export default async function BlogPost({
   const { slug } = await params;
   let post = (await getPost(slug)) || notFound();
 
-  // TODO: Add publishedAt to the post
   return (
     <main className="overflow-hidden">
       <Container className="border-b border-gray-200">
-        <Subheading className="mt-16">
-          {/* {dayjs(post.publishedAt).format('dddd, MMMM D, YYYY')} */}
-        </Subheading>
+        {post._updatedAt && (
+          <Subheading as="div" className="mt-16">
+            Updated{" "}
+            <time dateTime={post._updatedAt}>
+              {new Date(post._updatedAt).toLocaleDateString("en-GB", {
+                dateStyle: "long",
+                timeZone: "Europe/Berlin",
+              })}
+            </time>
+          </Subheading>
+        )}
         <h1 className="mt-12 lg:mt-24 text-4xl lg:text-6xl">{post.title}</h1>
         <div className="mt-4 lg:mt-16 grid grid-cols-1 gap-8 pb-24 lg:grid-cols-[15rem_1fr] xl:grid-cols-[15rem_1fr_15rem]">
           <div className="flex flex-wrap mb-8 items-center gap-8 max-lg:justify-between lg:flex-col lg:items-start">

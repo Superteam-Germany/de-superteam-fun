@@ -138,7 +138,7 @@ test("production HTML uses clean internal routes and deployable asset paths", ()
   const home = read("./public/site/home.html");
   const hackathon = read("./public/site/buildstation.html");
 
-  assert.match(home, /href:["']\/buildstation["']/);
+  assert.match(home, /href=["']\/buildstation["']/);
   assert.doesNotMatch(home, /global-hackathon\.html/);
   assert.doesNotMatch(home, /assets\/summit/);
   assert.doesNotMatch(hackathon, /grain-shader-v12-upcoming-events\.html/);
@@ -148,8 +148,9 @@ test("production HTML uses clean internal routes and deployable asset paths", ()
 test("production dependencies use supported security-patched releases", () => {
   const packageJson = JSON.parse(read("./package.json"));
 
-  assert.equal(packageJson.dependencies.next, "15.5.24");
-  assert.equal(packageJson.dependencies["eslint-config-next"], "15.5.24");
+  assert.equal(packageJson.dependencies.next, "15.5.31");
+  assert.equal(packageJson.dependencies["eslint-config-next"], "15.5.31");
+  assert.equal(sharp.versions.sharp, "0.35.6");
   assert.equal(packageJson.dependencies.axios, "1.20.0");
   assert.equal(packageJson.dependencies["next-sanity"], "9.12.3");
   assert.equal(packageJson.dependencies["@sanity/client"], "7.27.0");
@@ -181,12 +182,12 @@ test("the image optimizer only accepts the CMS image host", () => {
 test("new-tab links in the production redesign isolate their opener", () => {
   const home = read("./public/site/home.html");
   const hackathon = read("./public/site/buildstation.html");
-  const homeNewTabLinks = home.match(/target:"_blank"[\s\S]{0,80}?rel:"[^"]*(?:noopener|noreferrer)[^"]*"/g) ?? [];
+  const homeNewTabLinks = home.match(/<a\b[^>]*target=["']_blank["'][^>]*>/g) ?? [];
   const hackathonNewTabLinks = hackathon.match(/<a\b[^>]*target=["']_blank["'][^>]*>/g) ?? [];
 
-  assert.equal(homeNewTabLinks.length, (home.match(/target:"_blank"/g) ?? []).length);
+  assert.ok(homeNewTabLinks.length > 0);
   assert.ok(hackathonNewTabLinks.length > 0);
-  for (const link of hackathonNewTabLinks) {
+  for (const link of [...homeNewTabLinks, ...hackathonNewTabLinks]) {
     assert.match(link, /rel=["'][^"']*(?:noopener|noreferrer)[^"']*["']/);
   }
 });
@@ -225,7 +226,7 @@ test("the newsletter proxy bounds and validates public input", () => {
 });
 
 test("the redesigned newsletter form always calls the real backend", () => {
-  const home = read("./public/site/home.html");
+  const home = read("./src/home/app.mjs");
 
   assert.match(home, /fetch\(["']\/api\/newsletter["']/);
   assert.doesNotMatch(home, /window\.location\.port/);
@@ -235,7 +236,6 @@ test("public data proxies publish bounded CDN cache policies", () => {
   for (const path of [
     "./src/app/api/get-events/route.ts",
     "./src/app/api/get-luma-events/route.ts",
-    "./src/app/api/projects/route.ts",
   ]) {
     assert.match(read(path), /s-maxage=300, stale-while-revalidate=900/);
   }

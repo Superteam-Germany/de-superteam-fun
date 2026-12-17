@@ -11,6 +11,7 @@
 # next.js
 /.next/
 /out/
+/public/site/home-assets/
 
 # production
 /build
