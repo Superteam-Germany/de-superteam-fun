@@ -166,7 +166,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://de.superteam.fun"),
   title: "Solana Summit Germany",
   description:
-    "Join Solana Summit Germany in Berlin on 13 June 2026 for talks, networking, live formats, and the German Solana ecosystem.",
+    "Explore the speakers, program and partners from Solana Summit Germany, held in Berlin on 13 June 2026.",
   alternates: { canonical: "/solana-summit-germany" },
   icons: {
     icon: [{ url: "/superteamgermany-favicon.png", type: "image/png" }],
@@ -176,7 +176,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Solana Summit Germany",
     description:
-      "A full-day Solana ecosystem summit in Berlin hosted by Superteam Germany.",
+      "Superteam Germany hosted Solana Summit Germany in Berlin on 13 June 2026. Browse the event archive.",
     url: "/solana-summit-germany",
     siteName: "Superteam Germany",
     images: [
@@ -196,7 +196,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Solana Summit Germany",
     description:
-      "A full-day Solana ecosystem summit in Berlin hosted by Superteam Germany.",
+      "Superteam Germany hosted Solana Summit Germany in Berlin on 13 June 2026. Browse the event archive.",
     images: [
       {
         url: SITE_SOCIAL_IMAGE,
@@ -254,7 +254,7 @@ function Hero() {
       <SummitHeroSilhouette priority />
       <div className="summit-hero-copy summit-container relative z-10 flex min-h-screen flex-col items-center justify-center text-center">
         <p className="text-[22px] font-normal leading-none text-[#14f195] drop-shadow-[0_6px_24px_rgba(0,0,0,0.85)] md:text-[30px]">
-          13 June 2026 / Berlin
+          Archive · 13 June 2026 / Berlin
         </p>
         <h1 className="mt-5 max-w-[980px] text-[46px] font-light leading-[1.02] tracking-[-0.02em] text-[#c2bfca] drop-shadow-[0_10px_34px_rgba(0,0,0,0.9)] md:text-[72px] lg:text-[84px]">
           Solana Summit Germany
@@ -380,7 +380,7 @@ function Speakers() {
             href={SOLANA_SUMMIT_SPEAKER_FORM_LINK}
             className="mt-16 min-h-[42px] px-8 text-[13px]"
           >
-            Apply to Speak
+            2026 Speaker Form
           </SummitCta>
         </div>
       </div>
@@ -399,7 +399,7 @@ function Partners() {
               href={SOLANA_SUMMIT_SPONSOR_FORM_LINK}
               className="min-h-[52px] w-fit px-7 text-[13px]"
             >
-              Become a Partner
+              2026 Partner Form
             </SummitCta>
           </div>
 
@@ -552,7 +552,7 @@ function FinalCta() {
       <SummitSidePatterns className="summit-final-side-patterns" />
       <SummitScrollReveal className="relative z-10 mx-auto max-w-[960px]">
         <h2 className="text-[56px] font-light leading-[1.03] tracking-[-0.015em] text-[#aaa7b5] md:text-[88px]">
-          Don&apos;t miss
+          Look back at
           <br />
           <span className="summit-gradient-text">SOLANA SUMMIT GERMANY</span>
         </h2>

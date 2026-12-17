@@ -10,7 +10,7 @@ type SummitCtaProps = {
 };
 
 export function SummitCta({
-  children = "Request to Join",
+  children = "View on Luma",
   href = SOLANA_SUMMIT_LUMA_LINK,
   className,
   variant = "primary",

@@ -32,7 +32,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://de.superteam.fun"),
   title: "Solana Summit Germany Side Events",
   description:
-    "Community and partner-hosted events happening around Solana Summit Germany in Berlin.",
+    "Explore community and partner events held during Solana Summit Germany in Berlin in June 2026.",
   alternates: { canonical: "/solana-summit-germany/side-events" },
   icons: {
     icon: [{ url: "/superteamgermany-favicon.png", type: "image/png" }],
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Solana Summit Germany Side Events",
     description:
-      "Community and partner-hosted events happening around Solana Summit Germany in Berlin.",
+      "Explore community and partner events held during Solana Summit Germany in Berlin in June 2026.",
     url: sideEventsUrl,
     siteName: "Superteam Germany",
     images: [
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Solana Summit Germany Side Events",
     description:
-      "Community and partner-hosted events happening around Solana Summit Germany in Berlin.",
+      "Explore community and partner events held during Solana Summit Germany in Berlin in June 2026.",
     images: [
       {
         url: SITE_SOCIAL_IMAGE,

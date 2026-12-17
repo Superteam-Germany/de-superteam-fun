@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Solana Summit Germany Agenda",
     description:
-      "Conference agenda for the Solana ecosystem summit in Berlin.",
+      "Conference agenda for Solana Summit Germany in Berlin on 13 June 2026.",
     url: agendaUrl,
     siteName: "Superteam Germany",
     images: [
@@ -43,7 +43,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Solana Summit Germany Agenda",
     description:
-      "Conference agenda for the Solana ecosystem summit in Berlin.",
+      "Conference agenda for Solana Summit Germany in Berlin on 13 June 2026.",
     images: [
       {
         url: SITE_SOCIAL_IMAGE,
