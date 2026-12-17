@@ -77,3 +77,9 @@ Vercel serves the analytics endpoints after deployment; they are not provided by
 the local Next.js server. Verify one page-view request per visit, including
 internal navigation, and confirm the public paths appear in the production
 project's Analytics dashboard. Redirects are counted under their destination URL.
+
+## Asset licenses
+
+The Breakpoint page uses [Lucide](design-assets/breakpoint/lucide-license.txt)
+and [flag-icons](design-assets/breakpoint/flag-icons-license.txt). Keep both
+license notices with the artwork.

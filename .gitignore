@@ -26,8 +26,12 @@ yarn-debug.log*
 yarn-error.log*
 
 # local env files
-.env*.local
 .env
+.env.*
+.env*.local
+!.env.example
+!.env.*.example
+.envrc
 
 # vercel
 .vercel
@@ -40,14 +44,23 @@ next-env.d.ts
 
 # sanity
 /studio/node_modules
-/studio/sanity.config.ts
-/studio/tsconfig.json
+/.sanity/
 
 notes
 config.bat
 
-# local design brainstorming previews
+# local notes, reviews and design sources
+/.vscode/settings.json
+/.superstack/security-reports/
 /.superpowers/
+/docs/superpowers/
+/design-qa.md
+/brand.md
+/agenda-break-spacing.png
+/design-assets/hero/
+/design-assets/breakpoint/*
+!/design-assets/breakpoint/flag-icons-license.txt
+!/design-assets/breakpoint/lucide-license.txt
 
 # local Playwright MCP test artifacts
 /.playwright-mcp/
